@@ -12,13 +12,21 @@
 | Member     | Antony Shisia     | [@antonyshisia](https://github.com/antonyshisia) |
 
 
-## Carlos Adenge
+## Carlos Adenge (@carlosadenge)
 
 - **PRs opened:**
- 
+  - [#24](https://github.com/JosphineMoraa/Nyumba-Link/pull/24) - Add app screenshots
+  - [#22](https://github.com/JosphineMoraa/Nyumba-Link/pull/22) - Add tests for Nyumba.filterListings functionality
+  - [#20](https://github.com/JosphineMoraa/Nyumba-Link/pull/20) - Add live links
+
 - **PRs merged:**
- 
+  - [#20](https://github.com/JosphineMoraa/Nyumba-Link/pull/20) - Add live links
+
 - **PRs reviewed and approved:**
+  - [#21](https://github.com/JosphineMoraa/Nyumba-Link/pull/21) - Comment out script tags in blog.html
+  - [#16](https://github.com/JosphineMoraa/Nyumba-Link/pull/16) - Feature/remove task comments
+  - [#10](https://github.com/JosphineMoraa/Nyumba-Link/pull/10) - Show the landlord or agent phone only when it is authorised
+
 
 ### Josphine Moraa
 
