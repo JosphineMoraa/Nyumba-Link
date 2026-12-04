@@ -12,7 +12,20 @@
 | Member     | Antony Shisia     | [@antonyshisia](https://github.com/antonyshisia) |
 
 
-## Carlos Adenge
+## Carlos Adenge (@carlosadenge)
+
+- **PRs opened:**
+  - [#24](https://github.com/JosphineMoraa/Nyumba-Link/pull/24) - Add app screenshots
+  - [#22](https://github.com/JosphineMoraa/Nyumba-Link/pull/22) - Add tests for Nyumba.filterListings functionality
+  - [#20](https://github.com/JosphineMoraa/Nyumba-Link/pull/20) - Add live links
+
+- **PRs merged:**
+  - [#20](https://github.com/JosphineMoraa/Nyumba-Link/pull/20) - Add live links
+
+- **PRs reviewed and approved:**
+  - [#21](https://github.com/JosphineMoraa/Nyumba-Link/pull/21) - Comment out script tags in blog.html
+  - [#16](https://github.com/JosphineMoraa/Nyumba-Link/pull/16) - Feature/remove task comments
+  - [#10](https://github.com/JosphineMoraa/Nyumba-Link/pull/10) - Show the landlord or agent phone only when it is authorised
 
 
 ### Josphine Moraa
@@ -106,5 +119,17 @@
 - [#9](https://github.com/JosphineMoraa/Nyumba-Link/pull/9) - Add: Express and MongoDB backend with JWT authentication, listings, reviews and posts
 - [#7](https://github.com/JosphineMoraa/Nyumba-Link/pull/7) - Task 2: Display property images, description, rent and location
 
-### Antony Shisia (@antonyshisia)
-
+## Antony Shisia ([@antonyshisia](https://github.com/antonyshisia))
+ 
+| PR | Contribution | link | 
+|----|--------------|-------| 
+| #1 | Added a page for each listed home | (https://github.com/JosphineMoraa/Nyumba-Link/pull/1)
+| #2 | Remove the task ownership comments | (https://github.com/JosphineMoraa/Nyumba-Link/pull/2)
+| #7 | Task 2: Display property images, description, rent and location | (https://github.com/JosphineMoraa/Nyumba-Link/pull/7)
+| #8 | Task 3: Include bedrooms, bathrooms and available amenities | (https://github.com/JosphineMoraa/Nyumba-Link/pull/8)
+| #10 | Show the landlord or agent phone only when it is authorised | (https://github.com/JosphineMoraa/Nyumba-Link/pull/10)
+| #13 | Separate property reviews from community feedback | (https://github.com/JosphineMoraa/Nyumba-Link/pull/13)
+| #14 | Separate property reviews from community feedback | (https://github.com/JosphineMoraa/Nyumba-Link/pull/14)
+| #15 | Feature/task 3 rooms amenities | (https://github.com/JosphineMoraa/Nyumba-Link/pull/15)
+| #16 | Feature/remove task comments | (https://github.com/JosphineMoraa/Nyumba-Link/pull/16)
+ 

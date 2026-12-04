@@ -1,8 +1,6 @@
 "use strict";
 
-const BASE = (
-  window.NYUMBA_API_URL || "http://localhost:5000/api"
-).replace(/\/$/, "");
+const BASE = "https://nyumba-link-1.onrender.com/api";
 
 const TOKEN_KEY = "nyumbalink-token";
 const USER_KEY = "nyumbalink-user"; // cached so the header can render before /auth/me answers
