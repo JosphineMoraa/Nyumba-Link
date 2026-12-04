@@ -93,13 +93,15 @@
   const amenities = (listing.amenities || []).length
     ? (listing.amenities || []).map(function (item) { return "<li>" + Nyumba.esc(item) + "</li>"; }).join("")
     : "<li>No amenities listed</li>";
+  const rooms = "<h2>Bedrooms and bathrooms</h2><p>Bedrooms: " + Nyumba.esc(Nyumba.bedroomLabel(listing)) + "</p><p>Bathrooms: " + Nyumba.esc(Nyumba.bathLabel(listing)) + "</p><p class=\"card-meta\">" + Nyumba.esc(listing.category) + "</p>";
+  const amenityBlock = "<h2>Amenities</h2><ul class=\"amenity-list\">" + amenities + "</ul>";
   const contact = listing.showContact && listing.contactPhone
     ? "<h2>Contact</h2><p>" + Nyumba.esc(owner.name) + "</p><p>" + Nyumba.esc(owner.accountType) + "</p><p><a href=\"" + phoneHref(listing.contactPhone) + "\">" + Nyumba.esc(listing.contactPhone) + "</a></p>"
     : "<h2>Contact</h2><p>The lister has not shared a phone number.</p>";
   const backHref = Nyumba.roleKey(Nyumba.currentUser()) === "landlord" ? "list-property.html" : "categories.html";
   const backLabel = backHref === "list-property.html" ? "Back to your listings" : "Back to categories";
 
-  article.innerHTML = "<p><a href=\"" + backHref + "\">" + backLabel + "</a></p><div class=\"detail-layout\"><div>" + photos + "<h1>" + Nyumba.esc(listing.title) + "</h1><p class=\"price-xl\"><span class=\"card-meta\">Rent</span> " + Nyumba.money(listing.rent) + " <span class=\"card-meta\">/ month</span></p><p class=\"card-loc\">Location: " + Nyumba.esc(place || "Not listed") + "</p><p><span class=\"status status-inline " + (listing.status === "Available" ? "status-ok" : "status-off") + "\">" + Nyumba.esc(listing.status) + "</span></p>" + descriptionHtml + "<p class=\"card-meta\">" + Nyumba.esc(Nyumba.bedroomLabel(listing)) + " · " + Nyumba.esc(Nyumba.bathLabel(listing)) + " · " + Nyumba.esc(listing.category) + "</p><ul class=\"amenity-list\">" + amenities + "</ul></div><aside class=\"detail-aside\"><div class=\"panel\">" + contact + "</div></aside></div>";
+  article.innerHTML = "<p><a href=\"" + backHref + "\">" + backLabel + "</a></p><div class=\"detail-layout\"><div>" + photos + "<h1>" + Nyumba.esc(listing.title) + "</h1><p class=\"price-xl\"><span class=\"card-meta\">Rent</span> " + Nyumba.money(listing.rent) + " <span class=\"card-meta\">/ month</span></p><p class=\"card-loc\">Location: " + Nyumba.esc(place || "Not listed") + "</p><p><span class=\"status status-inline " + (listing.status === "Available" ? "status-ok" : "status-off") + "\">" + Nyumba.esc(listing.status) + "</span></p>" + descriptionHtml + rooms + amenityBlock + "</div><aside class=\"detail-aside\"><div class=\"panel\">" + contact + "</div></aside></div>";
 
   const mainImage = document.getElementById("gallery-main");
   article.addEventListener("click", function (event) {
