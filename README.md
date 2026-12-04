@@ -6,6 +6,23 @@ Team: Array of seven · IYF Weekend Academy, Season 12
 
 Tagline: Find a home. Connect. Share. Belong.
 
+## Screenshots
+
+### Landing page
+![NyumbaLink landing page](docs/screenshots/05.12.2026_00.20.05_REC.png)
+
+### The problem section
+![House hunting is stressful](docs/screenshots/05.12.2026_00.23.45_REC.png)
+
+### Categories / Listings
+![Property listings](docs/screenshots/05.12.2026_00.20.58_REC.png)
+
+### Community Blog
+![Community blog / recent discussions](docs/screenshots/05.12.2026_00.21.30_REC.png)
+
+### User Account page
+![User account page](docs/screenshots/05.12.2026_00.20.36_REC.png)
+
 ## Live links
 
 | | URL |
