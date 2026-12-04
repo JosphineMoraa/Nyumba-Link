@@ -47,10 +47,25 @@
 ## Stephen Muchemi (@Stephenmuchemi091-dot)
 
 - **PRs opened:**
- 
+- [#19](https://github.com/JosphineMoraa/Nyumba-Link/pull/19) - docs: add Stacy Otieno to project contributors
+- [#18](https://github.com/JosphineMoraa/Nyumba-Link/pull/18) - Add community blog page with comments and replies
+- [#12](https://github.com/JosphineMoraa/Nyumba-Link/pull/12) - Feature/blog comments replies
+- [#11](https://github.com/JosphineMoraa/Nyumba-Link/pull/11) - Feature/stacy api.js
+- [#10](https://github.com/JosphineMoraa/Nyumba-Link/pull/10) - Show the landlord or agent phone only when it is authorised
+- [#9](https://github.com/JosphineMoraa/Nyumba-Link/pull/9) - Add: Express and MongoDB backend with JWT authentication,    listings, reviews and posts
+- [#7](https://github.com/JosphineMoraa/Nyumba-Link/pull/7) - Task 2: Display property images, description, rent and location
+   
 - **PRs merged:**
+- [#16](https://github.com/JosphineMoraa/Nyumba-Link/pull/16) - Feature/remove task comments
  
 - **PRs reviewed and approved:**
+- - [#19](https://github.com/JosphineMoraa/Nyumba-Link/pull/19) - docs: add Stacy Otieno to project contributors
+- [#18](https://github.com/JosphineMoraa/Nyumba-Link/pull/18) - Add community blog page with comments and replies
+- [#12](https://github.com/JosphineMoraa/Nyumba-Link/pull/12) - Feature/blog comments replies
+- [#11](https://github.com/JosphineMoraa/Nyumba-Link/pull/11) - Feature/stacy api.js
+- [#10](https://github.com/JosphineMoraa/Nyumba-Link/pull/10) - Show the landlord or agent phone only when it is authorised
+- [#9](https://github.com/JosphineMoraa/Nyumba-Link/pull/9) - Add: Express and MongoDB backend with JWT authentication, listings, reviews and posts
+- [#7](https://github.com/JosphineMoraa/Nyumba-Link/pull/7) - Task 2: Display property images, description, rent and location
 
 ### Antony Shisia (@antonyshisia)
 
