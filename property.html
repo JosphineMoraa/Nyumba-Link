@@ -15,7 +15,6 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <noscript><p class="noscript">Turn on JavaScript to search homes, post listings and join the community. Saved data stays in this browser.</p></noscript>
-  <!-- Moraa: Create the navigation bar linking to the main application sections. -->
   <header class="site-header">
     <div class="header-inner">
       <a class="logo" href="index.html">
@@ -32,7 +31,6 @@
           <li><a href="blog.html">Blog</a></li>
         </ul>
       </nav>
-      <!-- Kevin: Build registration, login and basic user profile interfaces. -->
       <a class="account-link" href="account.html">Sign in</a>
     </div>
   </header>
@@ -40,18 +38,14 @@
   <main id="main">
     <section class="section">
       <div class="wrap">
-        <!-- Antony: Build individual property information pages. -->
         <article id="property-article"></article>
-        <!-- Antony: Include sections for property reviews and community feedback. -->
         <section id="review-section">
           <h2>Reviews and community feedback</h2>
           <div id="rating-summary"></div>
           <p id="review-gate" hidden></p>
-          <!-- Stephen: Build a property review and rating form. -->
           <form id="review-form" class="form-card">
             <input type="hidden" name="listingId">
             <p class="hint">1 is poor and 5 is excellent.</p>
-            <!-- Stephen: Allow users to rate water availability, security, property condition and affordability. -->
             <fieldset>
               <legend>Water availability</legend>
               <div class="rate-row">
@@ -92,7 +86,6 @@
                 <label><input type="radio" name="affordability" value="5"> 5</label>
               </div>
             </fieldset>
-            <!-- Stephen: Allow users to recommend or not recommend a property, with explanations. -->
             <fieldset>
               <legend>Would you recommend this home?</legend>
               <div class="choice">
@@ -103,21 +96,18 @@
             <label class="field">Explanation
               <textarea name="explanation" required minlength="8" maxlength="600" rows="4"></textarea>
             </label>
-            <!-- Stephen: Include neighbourhood feedback and options to report inappropriate reviews. -->
             <label class="field">Neighbourhood feedback
               <textarea name="neighbourhoodNote" required minlength="8" maxlength="600" rows="4" placeholder="Water days, the gate, noise, the walk to the stage"></textarea>
             </label>
             <button class="btn" type="submit">Submit review</button>
           </form>
           <p id="review-message" class="banner" hidden role="status"></p>
-          <!-- Stephen: Display reviews and overall ratings on property pages. -->
           <div id="review-list" class="stack"></div>
         </section>
       </div>
     </section>
   </main>
 
-  <!-- Moraa: Build the About section and footer. -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
@@ -168,7 +158,6 @@
       <p class="footer-copy">&copy; 2026 NyumbaLink. All rights reserved.</p>
     </div>
   </footer>
-  <!-- Kevin: Integrate everyone's components into one application. -->
   <script src="js/store.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/property.js"></script>

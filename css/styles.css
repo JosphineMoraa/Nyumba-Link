@@ -1,4 +1,3 @@
-/* Moraa: Establish the shared colours, fonts and styling guidelines. */
 :root {
   --blue: #155aab;
   --blue-deep: #0b3f86;
@@ -65,7 +64,6 @@ a { color: var(--blue-deep); }
   text-align: center;
 }
 
-/* Moraa: Create the navigation bar linking to the main application sections. */
 .site-header {
   position: sticky;
   top: 0;
@@ -177,7 +175,6 @@ a { color: var(--blue-deep); }
   padding-inline: 0.4rem;
 }
 
-/* Moraa: Build the landing page introducing NyumbaLink and its purpose. */
 .hero {
   position: relative;
   overflow: hidden;
@@ -369,7 +366,6 @@ input::placeholder, textarea::placeholder { color: #5d7388; opacity: 1; }
 .category-tile:hover img { transform: scale(1.04); }
 .category-tile img { transition: transform 0.35s ease; }
 
-/* Stacy: Display submitted properties as listing cards. */
 .listing-card {
   background: var(--white);
   border: 1px solid var(--line);
@@ -493,7 +489,6 @@ input::placeholder, textarea::placeholder { color: #5d7388; opacity: 1; }
 }
 .own-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
 
-/* Belinda: Build the community feed where users can share housing-related information. */
 .post-list { display: grid; gap: 1rem; margin-top: 1rem; }
 .post-card h2 { font-size: 1.45rem; }
 .post-type {
@@ -512,7 +507,6 @@ input::placeholder, textarea::placeholder { color: #5d7388; opacity: 1; }
 .inline-form textarea { min-height: 70px; }
 .inline-form .btn { justify-self: start; }
 
-/* Antony: Build individual property information pages. */
 .detail-layout { margin-top: 1rem; }
 .gallery img#gallery-main, .gallery > img {
   width: 100%;
@@ -557,12 +551,10 @@ legend { font-weight: 700; padding: 0 0.3rem; }
 .score-grid li { background: var(--paper); border-radius: 14px; padding: 0.6rem; }
 .score-grid strong { display: block; font-family: var(--display); font-size: 1.3rem; }
 
-/* Kevin: Build registration, login and basic user profile interfaces. */
 .auth-grid { align-items: stretch; }
 .demo-note { background: var(--ice); border-radius: 16px; padding: 0.8rem 1rem; }
 .activity-list { display: grid; gap: 0.6rem; margin-top: 0.4rem; }
 
-/* Moraa: Build the About section and footer. */
 .site-footer { background: var(--navy); color: #d6e4f5; margin-top: 2rem; padding: 2.2rem 0 1rem; }
 .footer-inner {
   width: min(var(--max), calc(100% - 2.5rem));
@@ -632,7 +624,6 @@ legend { font-weight: 700; padding: 0 0.3rem; }
 .role-landlord .seeker-only, .role-hunter .lister-only, .role-member .lister-only, .role-guest .lister-only { display: none; }
 .role-guest .account-link { margin-left: auto; }
 
-/* Kevin: Test functionality, responsiveness, navigation and forms, and coordinate deployment. */
 @media (max-width: 900px) {
   .hero-grid, .intro-grid, .about-grid, .detail-layout, .auth-grid, .footer-inner { grid-template-columns: 1fr; }
   .category-grid, .stat-row { grid-template-columns: repeat(2, 1fr); }

@@ -1,4 +1,3 @@
-// Kevin: Test functionality, responsiveness, navigation and forms, and coordinate deployment.
 "use strict";
 
 Nyumba.esc = function (value) {
@@ -57,8 +56,6 @@ Nyumba.showBanner = function (node, type, text) {
   node.hidden = !text;
 };
 
-// Stacy: Display submitted properties as listing cards.
-// Stacy: Include availability status and allow listing owners to update their listings.
 Nyumba.listingCard = function (listing) {
   const rating = Nyumba.ratingFor(listing.id);
   const source = Nyumba.safeImage(listing.images && listing.images[0]);
@@ -66,7 +63,6 @@ Nyumba.listingCard = function (listing) {
     ? '<img src="' + Nyumba.esc(source) + '" alt="' + Nyumba.esc(listing.title) + '">'
     : '<div class="media-fallback">' + Nyumba.esc(listing.category) + "</div>";
   const statusClass = listing.status === "Available" ? "status-ok" : "status-off";
-  // Stephen: Display reviews and overall ratings on property pages.
   const ratingLine = rating
     ? '<p class="card-rating">' + Nyumba.stars(rating.average) + " <span>" + rating.average.toFixed(1) + " · " + Nyumba.plural(rating.count, "review", "reviews") + "</span></p>"
     : '<p class="card-rating"><span>No reviews yet</span></p>';

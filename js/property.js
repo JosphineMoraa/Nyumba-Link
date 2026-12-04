@@ -1,8 +1,3 @@
-// Antony: Display property images, descriptions, rent and location.
-// Antony: Include bedrooms, bathrooms and available amenities.
-// Antony: Display landlord or agent contact information where authorised.
-// Stephen: Display reviews and overall ratings on property pages.
-// Stephen: Include neighbourhood feedback and options to report inappropriate reviews.
 "use strict";
 
 (function () {
