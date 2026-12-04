@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#155aab">
+  <meta name="description" content="Property details, authorised contact and resident reviews on NyumbaLink.">
+  <title>Property | NyumbaLink</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <noscript><p class="noscript">Turn on JavaScript to search homes, post listings and join the community. Saved data stays in this browser.</p></noscript>
+  <!-- Moraa: Create the navigation bar linking to the main application sections. -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">
+        <svg class="logo-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M6 15.2 16 6l10 9.2V26H20v-7h-8v7H6V15.2z"/></svg>
+        NyumbaLink
+      </a>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle">
+      <label class="nav-burger" for="nav-toggle">Menu</label>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li data-nav="categories"><a href="categories.html">Categories</a></li>
+          <li data-nav="list"><a href="list-property.html">List property</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </nav>
+      <!-- Kevin: Build registration, login and basic user profile interfaces. -->
+      <a class="account-link" href="account.html">Sign in</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="wrap">
+        <!-- Antony: Build individual property information pages. -->
+        <article id="property-article"></article>
+        <!-- Antony: Include sections for property reviews and community feedback. -->
+        <section id="review-section">
+          <h2>Reviews and community feedback</h2>
+          <div id="rating-summary"></div>
+          <p id="review-gate" hidden></p>
+          <!-- Stephen: Build a property review and rating form. -->
+          <form id="review-form" class="form-card">
+            <input type="hidden" name="listingId">
+            <p class="hint">1 is poor and 5 is excellent.</p>
+            <!-- Stephen: Allow users to rate water availability, security, property condition and affordability. -->
+            <fieldset>
+              <legend>Water availability</legend>
+              <div class="rate-row">
+                <label><input type="radio" name="water" value="1" required> 1</label>
+                <label><input type="radio" name="water" value="2"> 2</label>
+                <label><input type="radio" name="water" value="3"> 3</label>
+                <label><input type="radio" name="water" value="4"> 4</label>
+                <label><input type="radio" name="water" value="5"> 5</label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Security</legend>
+              <div class="rate-row">
+                <label><input type="radio" name="security" value="1" required> 1</label>
+                <label><input type="radio" name="security" value="2"> 2</label>
+                <label><input type="radio" name="security" value="3"> 3</label>
+                <label><input type="radio" name="security" value="4"> 4</label>
+                <label><input type="radio" name="security" value="5"> 5</label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Property condition</legend>
+              <div class="rate-row">
+                <label><input type="radio" name="condition" value="1" required> 1</label>
+                <label><input type="radio" name="condition" value="2"> 2</label>
+                <label><input type="radio" name="condition" value="3"> 3</label>
+                <label><input type="radio" name="condition" value="4"> 4</label>
+                <label><input type="radio" name="condition" value="5"> 5</label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Affordability</legend>
+              <div class="rate-row">
+                <label><input type="radio" name="affordability" value="1" required> 1</label>
+                <label><input type="radio" name="affordability" value="2"> 2</label>
+                <label><input type="radio" name="affordability" value="3"> 3</label>
+                <label><input type="radio" name="affordability" value="4"> 4</label>
+                <label><input type="radio" name="affordability" value="5"> 5</label>
+              </div>
+            </fieldset>
+            <!-- Stephen: Allow users to recommend or not recommend a property, with explanations. -->
+            <fieldset>
+              <legend>Would you recommend this home?</legend>
+              <div class="choice">
+                <label><input type="radio" name="recommend" value="yes" required> Recommend</label>
+                <label><input type="radio" name="recommend" value="no"> Do not recommend</label>
+              </div>
+            </fieldset>
+            <label class="field">Explanation
+              <textarea name="explanation" required minlength="8" maxlength="600" rows="4"></textarea>
+            </label>
+            <!-- Stephen: Include neighbourhood feedback and options to report inappropriate reviews. -->
+            <label class="field">Neighbourhood feedback
+              <textarea name="neighbourhoodNote" required minlength="8" maxlength="600" rows="4" placeholder="Water days, the gate, noise, the walk to the stage"></textarea>
+            </label>
+            <button class="btn" type="submit">Submit review</button>
+          </form>
+          <p id="review-message" class="banner" hidden role="status"></p>
+          <!-- Stephen: Display reviews and overall ratings on property pages. -->
+          <div id="review-list" class="stack"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Moraa: Build the About section and footer. -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">NyumbaLink</p>
+        <p class="footer-tag">Find a home. Connect. Share. Belong.</p>
+        <h2 class="footer-heading">About us</h2>
+        <p>House hunters, landlords and residents share homes, reviews and neighbourhood notes.</p>
+        <h2 class="footer-heading">Contact</h2>
+        <p>Nairobi, Kenya</p>
+        <p><a href="blog.html">Write to the community on the blog</a></p>
+      </div>
+      <nav aria-label="Information">
+        <h2 class="footer-heading">Information</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About us</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="account.html">Account</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Helpful links">
+        <h2 class="footer-heading">Helpful links</h2>
+        <ul>
+          <li data-nav="categories"><a href="categories.html">Categories</a></li>
+          <li data-nav="list"><a href="list-property.html">List property</a></li>
+          <li><a href="blog.html">Neighbourhood notes</a></li>
+          <li><a href="account.html">Sign in</a></li>
+        </ul>
+      </nav>
+      <form class="footer-subscribe" id="footer-subscribe" autocomplete="off">
+        <h2 class="footer-heading">Stay in the loop</h2>
+        <p>Leave an email on this device if you want a reminder to check the blog.</p>
+        <label class="subscribe-row">
+          <span class="visually-hidden">Email</span>
+          <input type="email" name="subscribeEmail" required placeholder="Enter your email" autocomplete="off">
+          <button class="btn" type="submit">Subscribe</button>
+        </label>
+        <p id="subscribe-note" class="subscribe-note" hidden></p>
+      </form>
+    </div>
+    <div class="footer-bottom">
+      <div class="socials">
+        <a href="blog.html" aria-label="Blog"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 5h16v2H4zm0 6h10v2H4zm0 6h16v2H4z"/></svg></a>
+        <a href="index.html#about" aria-label="About NyumbaLink"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 3 3 10h2v9h6v-6h2v6h6v-9h2L12 3z"/></svg></a>
+        <a href="account.html" aria-label="Account"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4 0-7 2-7 4v2h14v-2c0-2-3-4-7-4z"/></svg></a>
+        <a href="blog.html" aria-label="Community posts"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></a>
+      </div>
+      <p class="footer-copy">&copy; 2026 NyumbaLink. All rights reserved.</p>
+    </div>
+  </footer>
+  <!-- Kevin: Integrate everyone's components into one application. -->
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/property.js"></script>
+</body>
+</html>
