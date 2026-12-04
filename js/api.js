@@ -1,7 +1,7 @@
+"use strict";
+
 const BASE = (
-  (typeof window !== "undefined" && window.NYUMBA_API_URL) ||
-  (typeof import.meta !== "undefined" && import.meta.env && import.meta.env.VITE_API_URL) ||
-  "http://localhost:5000/api"
+  window.NYUMBA_API_URL || "http://localhost:5000/api"
 ).replace(/\/$/, "");
 
 const TOKEN_KEY = "nyumbalink-token";
@@ -56,7 +56,7 @@ function startSession(result) {
   return result;
 }
 
-export const api = {
+const api = {
   baseUrl: BASE,
 
   // --- session ---
