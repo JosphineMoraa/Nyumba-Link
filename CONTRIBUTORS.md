@@ -20,13 +20,15 @@
  
 - **PRs reviewed and approved:**
 
-## JosphineMoraa
+### Josphine Moraa
 
-- **PRs opened:**
+- [PR #3 – Update NyumbaLink homepage and styling](https://github.com/JosphineMoraa/Nyumba-Link/pull/3) — **Merged**.
+
+- 
  
-- **PRs merged:**
+  
  
-- **PRs reviewed and approved:**
+  
 
 ### Belinda May (@Belinda-May)
 
