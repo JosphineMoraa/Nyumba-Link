@@ -5,6 +5,8 @@
   const section = document.getElementById("review-section");
   const summary = document.getElementById("rating-summary");
   const list = document.getElementById("review-list");
+  const feedback = document.getElementById("feedback-list");
+  const feedbackSection = document.getElementById("feedback-section");
   const form = document.getElementById("review-form");
   const gate = document.getElementById("review-gate");
   const message = document.getElementById("review-message");
@@ -34,6 +36,7 @@
     const rows = Nyumba.reviews().filter(function (review) { return review.listingId === current.id; });
     if (!rows.length) {
       list.innerHTML = "<p>No reviews yet.</p>";
+      renderFeedback(rows);
       return;
     }
     list.innerHTML = rows.map(function (review) {
@@ -43,9 +46,27 @@
         : "<button class=\"btn ghost\" type=\"button\" data-report=\"" + Nyumba.esc(review.id) + "\">Report review</button>";
       const body = review.reported
         ? "<p class=\"reported-note\">This review was reported and is hidden from the overall rating.</p>"
-        : "<ul class=\"score-grid\">" + scoreRow("Water", review.water) + scoreRow("Security", review.security) + scoreRow("Condition", review.condition) + scoreRow("Affordability", review.affordability) + "</ul><p><strong>" + (review.recommend ? "Recommends this home." : "Does not recommend this home.") + "</strong> " + Nyumba.escText(review.explanation) + "</p><p><strong>Neighbourhood.</strong> " + Nyumba.escText(review.neighbourhoodNote) + "</p>";
+        : "<ul class=\"score-grid\">" + scoreRow("Water", review.water) + scoreRow("Security", review.security) + scoreRow("Condition", review.condition) + scoreRow("Affordability", review.affordability) + "</ul><p><strong>" + (review.recommend ? "Recommends this home." : "Does not recommend this home.") + "</strong> " + Nyumba.escText(review.explanation) + "</p>";
       return "<article class=\"review-card" + (review.reported ? " review-reported" : "") + "\"><p class=\"post-meta\">" + Nyumba.esc(review.author) + " · " + Nyumba.esc(Nyumba.formatDate(review.createdAt)) + (mine ? " · Your review" : "") + "</p>" + body + report + "</article>";
     }).join("");
+    renderFeedback(rows);
+  }
+
+  function renderFeedback(rows) {
+    if (!feedback) return;
+    const notes = rows.filter(function (review) {
+      return !review.reported && String(review.neighbourhoodNote || "").trim();
+    });
+    const reported = rows.filter(function (review) { return review.reported; }).length;
+    if (!notes.length && !reported) {
+      feedback.innerHTML = "<p>No community feedback yet.</p>";
+      return;
+    }
+    const cards = notes.map(function (review) {
+      return "<article class=\"review-card\"><p class=\"post-meta\">" + Nyumba.esc(review.author) + " · " + Nyumba.esc(Nyumba.formatDate(review.createdAt)) + "</p><p>" + Nyumba.escText(review.neighbourhoodNote) + "</p></article>";
+    }).join("");
+    const withheld = reported ? "<p>" + Nyumba.plural(reported, "reported note is not shown.", "reported notes are not shown.") + "</p>" : "";
+    feedback.innerHTML = cards + withheld;
   }
 
   function renderGate(current) {
@@ -75,6 +96,7 @@
   if (!listing) {
     article.innerHTML = "<div class=\"empty-state\"><h1>That home is not on NyumbaLink</h1><p>It may have been removed. Browse categories to see homes people have shared.</p><a class=\"btn\" href=\"categories.html\">Browse categories</a></div>";
     section.hidden = true;
+    if (feedbackSection) feedbackSection.hidden = true;
     return;
   }
 
@@ -95,9 +117,10 @@
     : "<li>No amenities listed</li>";
   const rooms = "<h2>Bedrooms and bathrooms</h2><p>Bedrooms: " + Nyumba.esc(Nyumba.bedroomLabel(listing)) + "</p><p>Bathrooms: " + Nyumba.esc(Nyumba.bathLabel(listing)) + "</p><p class=\"card-meta\">" + Nyumba.esc(listing.category) + "</p>";
   const amenityBlock = "<h2>Amenities</h2><ul class=\"amenity-list\">" + amenities + "</ul>";
-  const contact = listing.showContact && listing.contactPhone
-    ? "<h2>Contact</h2><p>" + Nyumba.esc(owner.name) + "</p><p>" + Nyumba.esc(owner.accountType) + "</p><p><a href=\"" + phoneHref(listing.contactPhone) + "\">" + Nyumba.esc(listing.contactPhone) + "</a></p>"
-    : "<h2>Contact</h2><p>The lister has not shared a phone number.</p>";
+  const authorisedPhone = Boolean(listing.showContact) && String(listing.contactPhone || "").trim();
+  const contact = authorisedPhone
+    ? "<h2>Landlord or agent</h2><p>" + Nyumba.esc(owner.name) + "</p><p>" + Nyumba.esc(owner.accountType) + "</p><p><a href=\"" + phoneHref(authorisedPhone) + "\">" + Nyumba.esc(authorisedPhone) + "</a></p>"
+    : "<h2>Landlord or agent</h2><p>No phone number has been authorised for this home.</p>";
   const backHref = Nyumba.roleKey(Nyumba.currentUser()) === "landlord" ? "list-property.html" : "categories.html";
   const backLabel = backHref === "list-property.html" ? "Back to your listings" : "Back to categories";
 
