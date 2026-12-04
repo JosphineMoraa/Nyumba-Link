@@ -1,5 +1,4 @@
-// Belinda: Implement comments and replies on community posts.
-// Belinda: Display posts with the contributor's name and publication date.
+
 "use strict";
 
 (function () {
