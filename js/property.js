@@ -81,9 +81,15 @@
   document.title = listing.title + " | NyumbaLink";
   const owner = Nyumba.ownerOf(listing);
   const images = (listing.images || []).map(Nyumba.safeImage).filter(Boolean);
+  const place = [listing.neighbourhood, listing.location].filter(function (part) {
+    return String(part || "").trim();
+  }).join(" · ");
+  const description = String(listing.description || "").trim();
   const gallery = images.length
-    ? "<div class=\"gallery\"><img id=\"gallery-main\" src=\"" + Nyumba.esc(images[0]) + "\" alt=\"" + Nyumba.esc(listing.title) + "\">" + (images.length > 1 ? "<div class=\"thumbs\">" + images.map(function (src, index) { return "<button type=\"button\" data-thumb=\"" + index + "\"><img src=\"" + Nyumba.esc(src) + "\" alt=\"\"></button>"; }).join("") + "</div>" : "") + "</div>"
+    ? "<div class=\"gallery\"><img id=\"gallery-main\" src=\"" + Nyumba.esc(images[0]) + "\" alt=\"" + Nyumba.esc(listing.title) + "\">" + (images.length > 1 ? "<div class=\"thumbs\">" + images.map(function (src, index) { return "<button type=\"button\" data-thumb=\"" + index + "\" aria-label=\"Show photo " + (index + 1) + "\"><img src=\"" + Nyumba.esc(src) + "\" alt=\"\">" + "</button>"; }).join("") + "</div>" : "") + "</div>"
     : "<div class=\"media-fallback large\">" + Nyumba.esc(listing.category) + "</div>";
+  const photos = "<h2>Photos</h2>" + gallery;
+  const descriptionHtml = "<h2>Description</h2><p>" + (description ? Nyumba.escText(description) : "No description has been added for this home.") + "</p>";
   const amenities = (listing.amenities || []).length
     ? (listing.amenities || []).map(function (item) { return "<li>" + Nyumba.esc(item) + "</li>"; }).join("")
     : "<li>No amenities listed</li>";
@@ -93,7 +99,7 @@
   const backHref = Nyumba.roleKey(Nyumba.currentUser()) === "landlord" ? "list-property.html" : "categories.html";
   const backLabel = backHref === "list-property.html" ? "Back to your listings" : "Back to categories";
 
-  article.innerHTML = "<p><a href=\"" + backHref + "\">" + backLabel + "</a></p><div class=\"detail-layout\"><div>" + gallery + "<h1>" + Nyumba.esc(listing.title) + "</h1><p class=\"price-xl\">" + Nyumba.money(listing.rent) + " <span class=\"card-meta\">/ month</span></p><p class=\"card-loc\">" + Nyumba.esc(listing.neighbourhood) + " · " + Nyumba.esc(listing.location) + "</p><p><span class=\"status status-inline " + (listing.status === "Available" ? "status-ok" : "status-off") + "\">" + Nyumba.esc(listing.status) + "</span></p><p>" + Nyumba.escText(listing.description) + "</p><p class=\"card-meta\">" + Nyumba.esc(Nyumba.bedroomLabel(listing)) + " · " + Nyumba.esc(Nyumba.bathLabel(listing)) + " · " + Nyumba.esc(listing.category) + "</p><ul class=\"amenity-list\">" + amenities + "</ul></div><aside class=\"detail-aside\"><div class=\"panel\">" + contact + "</div></aside></div>";
+  article.innerHTML = "<p><a href=\"" + backHref + "\">" + backLabel + "</a></p><div class=\"detail-layout\"><div>" + photos + "<h1>" + Nyumba.esc(listing.title) + "</h1><p class=\"price-xl\"><span class=\"card-meta\">Rent</span> " + Nyumba.money(listing.rent) + " <span class=\"card-meta\">/ month</span></p><p class=\"card-loc\">Location: " + Nyumba.esc(place || "Not listed") + "</p><p><span class=\"status status-inline " + (listing.status === "Available" ? "status-ok" : "status-off") + "\">" + Nyumba.esc(listing.status) + "</span></p>" + descriptionHtml + "<p class=\"card-meta\">" + Nyumba.esc(Nyumba.bedroomLabel(listing)) + " · " + Nyumba.esc(Nyumba.bathLabel(listing)) + " · " + Nyumba.esc(listing.category) + "</p><ul class=\"amenity-list\">" + amenities + "</ul></div><aside class=\"detail-aside\"><div class=\"panel\">" + contact + "</div></aside></div>";
 
   const mainImage = document.getElementById("gallery-main");
   article.addEventListener("click", function (event) {
