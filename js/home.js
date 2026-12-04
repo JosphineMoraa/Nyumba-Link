@@ -1,4 +1,3 @@
-// Belinda: Display posts with the contributor's name and publication date.
 "use strict";
 
 (function () {

@@ -15,7 +15,6 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <noscript><p class="noscript">Turn on JavaScript to search homes, post listings and join the community. Saved data stays in this browser.</p></noscript>
-  <!-- Moraa: Create the navigation bar linking to the main application sections. -->
   <header class="site-header">
     <div class="header-inner">
       <a class="logo" href="index.html">
@@ -32,7 +31,6 @@
           <li><a href="blog.html">Blog</a></li>
         </ul>
       </nav>
-      <!-- Kevin: Build registration, login and basic user profile interfaces. -->
       <a class="account-link" href="account.html">Sign in</a>
     </div>
   </header>
@@ -47,7 +45,6 @@
     </section>
     <section class="section">
       <div class="wrap">
-        <!-- Kevin: Build registration, login and basic user profile interfaces. -->
         <div id="auth-panels" class="auth-grid">
           <form id="login-form" class="form-card" autocomplete="off">
             <h2>Sign in</h2>
@@ -70,7 +67,6 @@
             <label class="field">Phone
               <input name="phone" type="tel" maxlength="20" autocomplete="off">
             </label>
-            <!-- Kevin: Include account types for house hunters, landlords/agents and community members. -->
             <label class="field">Account type
               <select name="accountType" id="account-type" required>
                 <option value="">Choose an account type</option>
@@ -91,7 +87,6 @@
         </div>
         <p id="auth-message" class="banner" hidden role="status"></p>
 
-        <!-- Kevin: Display relevant user activity, such as submitted listings and reviews. -->
         <section id="profile" class="profile-card" hidden>
           <p class="kicker" id="profile-type"></p>
           <h2 id="profile-name"></h2>
@@ -114,7 +109,6 @@
     </section>
   </main>
 
-  <!-- Moraa: Build the About section and footer. -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
@@ -165,7 +159,6 @@
       <p class="footer-copy">&copy; 2026 NyumbaLink. All rights reserved.</p>
     </div>
   </footer>
-  <!-- Kevin: Integrate everyone's components into one application. -->
   <script src="js/store.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/account.js"></script>
