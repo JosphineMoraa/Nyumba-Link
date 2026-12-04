@@ -1,0 +1,426 @@
+{
+  "users": [
+    {
+      "id": "usr-achieng",
+      "name": "Achieng Odhiambo",
+      "email": "landlord@nyumbalink.test",
+      "password": "landlord123",
+      "accountType": "Landlord / agent",
+      "phone": "0712 000 111"
+    },
+    {
+      "id": "usr-wanjiku",
+      "name": "Wanjiku Mwangi",
+      "email": "hunter@nyumbalink.test",
+      "password": "hunter123",
+      "accountType": "House hunter",
+      "phone": "0700 111 222"
+    },
+    {
+      "id": "usr-brian",
+      "name": "Brian Kamau",
+      "email": "member@nyumbalink.test",
+      "password": "member123",
+      "accountType": "Community member",
+      "phone": "0733 222 333"
+    }
+  ],
+  "listings": [
+    {
+      "id": "lst-ruaka",
+      "ownerId": "usr-achieng",
+      "title": "One-bedroom with a balcony in Ruaka",
+      "description": "A bright one-bedroom close to the Ruaka stage and the expressway. The roof tank feeds the flat, and the balcony looks onto the court. The block is still filling up, so ask who manages repairs before you pay a deposit.",
+      "rent": 20000,
+      "location": "Ruaka town, near the stage",
+      "neighbourhood": "Ruaka",
+      "category": "1 BR",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "amenities": [
+        "Water tank",
+        "Balcony",
+        "Security"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=70"
+      ],
+      "status": "Available",
+      "showContact": true,
+      "contactPhone": "0712 000 111",
+      "createdAt": "2026-11-28T09:00:00.000Z"
+    },
+    {
+      "id": "lst-kilimani",
+      "ownerId": "usr-achieng",
+      "title": "Furnished one-bedroom in Kilimani",
+      "description": "Furnished one-bedroom near the Argwings Kodhek shops. Visitors are signed in at the desk, fibre is already in the building, and the balcony faces the court. The rent is high for the size, which residents mention in their reviews.",
+      "rent": 32000,
+      "location": "Argwings Kodhek Road, Kilimani",
+      "neighbourhood": "Kilimani",
+      "category": "1 BR",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "amenities": [
+        "Wi-Fi",
+        "Security",
+        "Balcony",
+        "Furnished"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1200&q=70",
+        "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=1200&q=70"
+      ],
+      "status": "Available",
+      "showContact": true,
+      "contactPhone": "0712 000 111",
+      "createdAt": "2026-11-25T09:00:00.000Z"
+    },
+    {
+      "id": "lst-rongai",
+      "ownerId": "usr-brian",
+      "title": "Two-bedroom flat in a Rongai court",
+      "description": "Two-bedroom flat in a gated court off Magadi Road. There is parking for one car, a rooftop tank, and a guard at the gate. The walk to the stage is dusty in the dry months. Confirm the water schedule with someone who already lives there.",
+      "rent": 18000,
+      "location": "Magadi Road, Ongata Rongai",
+      "neighbourhood": "Rongai",
+      "category": "2 BR",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "amenities": [
+        "Parking",
+        "Water tank",
+        "Security"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=70"
+      ],
+      "status": "Available",
+      "showContact": true,
+      "contactPhone": "0733 222 333",
+      "createdAt": "2026-11-22T09:00:00.000Z"
+    },
+    {
+      "id": "lst-umoja",
+      "ownerId": "usr-achieng",
+      "title": "Sunny bedsitter near Umoja stage",
+      "description": "Ground-floor bedsitter a short walk from Umoja Innercore stage. A watchman covers the gate at night and the compound shares a rooftop tank. Residents say the water is strongest in the morning. Rent is paid to the caretaker.",
+      "rent": 8500,
+      "location": "Umoja Innercore, Embakasi",
+      "neighbourhood": "Umoja",
+      "category": "Bedsitter",
+      "bedrooms": 0,
+      "bathrooms": 1,
+      "amenities": [
+        "Water tank",
+        "Security"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=70"
+      ],
+      "status": "Available",
+      "showContact": true,
+      "contactPhone": "0712 000 111",
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "lst-kasarani",
+      "ownerId": "usr-brian",
+      "title": "Bedsitter behind the Kasarani shops",
+      "description": "Single room behind a row of shops in Kasarani. Parking is a shared yard. The landlord asks for one month deposit after a viewing, not before. Ask about the water days before you commit.",
+      "rent": 9000,
+      "location": "Kasarani, off Thika Road",
+      "neighbourhood": "Kasarani",
+      "category": "Bedsitter",
+      "bedrooms": 0,
+      "bathrooms": 1,
+      "amenities": [
+        "Water tank",
+        "Parking"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1200&q=70"
+      ],
+      "status": "Available",
+      "showContact": true,
+      "contactPhone": "0733 222 333",
+      "createdAt": "2026-11-18T09:00:00.000Z"
+    },
+    {
+      "id": "lst-karen",
+      "ownerId": "usr-achieng",
+      "title": "Three-bedroom cottage in Karen",
+      "description": "Three-bedroom cottage on a quiet lane in Karen, with a borehole, parking and a night guard. The rent reflects the address. Visit in the evening and time the drive from Ngong Road before you decide.",
+      "rent": 70000,
+      "location": "Karen, off Ngong Road",
+      "neighbourhood": "Karen",
+      "category": "3 BR",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "amenities": [
+        "Parking",
+        "Borehole",
+        "Security",
+        "Balcony"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=70",
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=70"
+      ],
+      "status": "Available",
+      "showContact": true,
+      "contactPhone": "0712 000 111",
+      "createdAt": "2026-11-15T09:00:00.000Z"
+    },
+    {
+      "id": "lst-kahawa",
+      "ownerId": "usr-achieng",
+      "title": "Maisonette with a yard in Kahawa",
+      "description": "Three-bedroom maisonette in Kahawa with a small yard, borehole water and parking. Families on the court have stayed for years. Ask the agent what the service charge covers.",
+      "rent": 24000,
+      "location": "Kahawa West",
+      "neighbourhood": "Kahawa",
+      "category": "Maisonette",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "amenities": [
+        "Parking",
+        "Borehole",
+        "Security"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=70"
+      ],
+      "status": "Available",
+      "showContact": true,
+      "contactPhone": "0712 000 111",
+      "createdAt": "2026-11-12T09:00:00.000Z"
+    },
+    {
+      "id": "lst-westlands",
+      "ownerId": "usr-brian",
+      "title": "Compact studio in Westlands",
+      "description": "Compact furnished studio in Westlands. It has Wi-Fi and a daytime guard. The home is marked taken so hunters can see how a filled listing looks. The contact stays visible for questions about the next vacancy.",
+      "rent": 27000,
+      "location": "Westlands, near the mall",
+      "neighbourhood": "Westlands",
+      "category": "Studio",
+      "bedrooms": 0,
+      "bathrooms": 1,
+      "amenities": [
+        "Wi-Fi",
+        "Furnished",
+        "Security"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1536376072261-38c75010e6c9?auto=format&fit=crop&w=1200&q=70"
+      ],
+      "status": "Taken",
+      "showContact": true,
+      "contactPhone": "0733 222 333",
+      "createdAt": "2026-11-08T09:00:00.000Z"
+    },
+    {
+      "id": "lst-kitengela",
+      "ownerId": "usr-achieng",
+      "title": "Bungalow on an open compound in Kitengela",
+      "description": "Three-bedroom bungalow in Kitengela with parking and a tank. The compound opens to the road. Talk to neighbours about water deliveries in January. The lister has chosen not to publish a phone number on this page.",
+      "rent": 28000,
+      "location": "Kitengela town",
+      "neighbourhood": "Kitengela",
+      "category": "Bungalow",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "amenities": [
+        "Parking",
+        "Water tank"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=70"
+      ],
+      "status": "Available",
+      "showContact": false,
+      "contactPhone": "",
+      "createdAt": "2026-11-05T09:00:00.000Z"
+    },
+    {
+      "id": "lst-southb",
+      "ownerId": "usr-brian",
+      "title": "Four-bedroom apartment in South B",
+      "description": "Four-bedroom family apartment in South B, a short walk from the shops. The gate closes at 10pm, parking is inside, and a tank backs up the county water. Ask about the evening noise from the stage.",
+      "rent": 45000,
+      "location": "South B shopping centre",
+      "neighbourhood": "South B",
+      "category": "4 BR+",
+      "bedrooms": 4,
+      "bathrooms": 2,
+      "amenities": [
+        "Parking",
+        "Water tank",
+        "Security"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1200&q=70"
+      ],
+      "status": "Available",
+      "showContact": true,
+      "contactPhone": "0733 222 333",
+      "createdAt": "2026-11-03T09:00:00.000Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-umoja",
+      "listingId": "lst-umoja",
+      "userId": "usr-wanjiku",
+      "author": "Wanjiku Mwangi",
+      "water": 3,
+      "security": 4,
+      "condition": 4,
+      "affordability": 5,
+      "recommend": true,
+      "explanation": "The room is simple and clean, and the rent is fair for Umoja Innercore.",
+      "neighbourhoodNote": "Water is best before 9am. The stage is noisy on Sundays, then the court settles.",
+      "reported": false,
+      "createdAt": "2026-11-21T15:00:00.000Z"
+    },
+    {
+      "id": "rev-rongai",
+      "listingId": "lst-rongai",
+      "userId": "usr-wanjiku",
+      "author": "Wanjiku Mwangi",
+      "water": 2,
+      "security": 4,
+      "condition": 3,
+      "affordability": 4,
+      "recommend": true,
+      "explanation": "I would send a friend here if they do not mind the dust on the way to the stage.",
+      "neighbourhoodNote": "The gate guard is present at night. The tank runs low on Thursdays.",
+      "reported": false,
+      "createdAt": "2026-11-23T15:00:00.000Z"
+    },
+    {
+      "id": "rev-kilimani",
+      "listingId": "lst-kilimani",
+      "userId": "usr-brian",
+      "author": "Brian Kamau",
+      "water": 5,
+      "security": 5,
+      "condition": 5,
+      "affordability": 2,
+      "recommend": false,
+      "explanation": "The flat is excellent, but I cannot recommend it to someone hunting on a tight budget.",
+      "neighbourhoodNote": "Shops are close and the street is well lit. Fibre was already connected at the viewing.",
+      "reported": false,
+      "createdAt": "2026-11-26T15:00:00.000Z"
+    },
+    {
+      "id": "rev-westlands",
+      "listingId": "lst-westlands",
+      "userId": "usr-wanjiku",
+      "author": "Wanjiku Mwangi",
+      "water": 4,
+      "security": 3,
+      "condition": 4,
+      "affordability": 3,
+      "recommend": true,
+      "explanation": "The studio was fine, though the block felt crowded when I visited.",
+      "neighbourhoodNote": "Security is daytime only. The street is busy until late.",
+      "reported": true,
+      "createdAt": "2026-11-09T15:00:00.000Z"
+    }
+  ],
+  "posts": [
+    {
+      "id": "post-umoja-water",
+      "userId": "usr-brian",
+      "author": "Brian Kamau",
+      "type": "Question",
+      "title": "Is morning water the normal pattern in Umoja?",
+      "body": "I viewed a bedsitter near Umoja Innercore stage. The caretaker said the tank is shared and pressure is best early. Is that the whole estate, or only that court?",
+      "createdAt": "2026-11-19T08:30:00.000Z",
+      "comments": [
+        {
+          "id": "c-umoja-1",
+          "userId": "usr-achieng",
+          "author": "Achieng Odhiambo",
+          "body": "Fill jerrycans early. The rooftop tank serves several rooms and it drops after breakfast.",
+          "createdAt": "2026-11-19T11:00:00.000Z",
+          "replies": [
+            {
+              "id": "r-umoja-1",
+              "userId": "usr-wanjiku",
+              "author": "Wanjiku Mwangi",
+              "body": "That matches the viewing I did last week. I would still ask which day the bowser comes.",
+              "createdAt": "2026-11-19T16:20:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "post-kasarani-viewing",
+      "userId": "usr-wanjiku",
+      "author": "Wanjiku Mwangi",
+      "type": "Experience",
+      "title": "What I checked on a Kasarani viewing",
+      "body": "I looked at the bedsitter behind the shops. I checked the lock, the shared yard and whether they wanted money before I had seen the room. They only mentioned the deposit after the visit. I left to think about the water days.",
+      "createdAt": "2026-11-18T18:00:00.000Z",
+      "comments": [
+        {
+          "id": "c-kasarani-1",
+          "userId": "usr-brian",
+          "author": "Brian Kamau",
+          "body": "Did they ask you to pay anything before you entered?",
+          "createdAt": "2026-11-18T19:10:00.000Z",
+          "replies": [
+            {
+              "id": "r-kasarani-1",
+              "userId": "usr-wanjiku",
+              "author": "Wanjiku Mwangi",
+              "body": "No. The deposit came up after I had seen the room. I still did not pay on the spot.",
+              "createdAt": "2026-11-18T19:40:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "post-southb",
+      "userId": "usr-achieng",
+      "author": "Achieng Odhiambo",
+      "type": "Neighbourhood",
+      "title": "South B after dark",
+      "body": "The lane by the shopping centre is lit, and the apartment gate closes at 10pm. The stage is lively on Fridays. If you are viewing the four-bedroom, walk the route from the matatu once in the evening.",
+      "createdAt": "2026-11-11T20:00:00.000Z",
+      "comments": [
+        {
+          "id": "c-southb-1",
+          "userId": "usr-brian",
+          "author": "Brian Kamau",
+          "body": "Is that the block with parking inside the gate?",
+          "createdAt": "2026-11-12T07:30:00.000Z",
+          "replies": [
+            {
+              "id": "r-southb-1",
+              "userId": "usr-achieng",
+              "author": "Achieng Odhiambo",
+              "body": "Yes. The gate closes at 10pm and visitors are signed in after that.",
+              "createdAt": "2026-11-12T08:05:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "post-available",
+      "userId": "usr-achieng",
+      "author": "Achieng Odhiambo",
+      "type": "Available property",
+      "title": "Bedsitter in Umoja is open this month",
+      "body": "The sunny bedsitter near Umoja stage is still empty. Rent is KES 8,500 and the compound has a night watchman. Read the listing, then ask a resident about the morning water before you send a deposit.",
+      "createdAt": "2026-11-27T10:00:00.000Z",
+      "comments": []
+    }
+  ]
+}
