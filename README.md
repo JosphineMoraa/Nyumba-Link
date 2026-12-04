@@ -6,6 +6,17 @@ Team: Array of seven · IYF Weekend Academy, Season 12
 
 Tagline: Find a home. Connect. Share. Belong.
 
+## Live links
+
+| | URL |
+| --- | --- |
+| Live frontend | https://nyumba-link-eta.vercel.app |
+| Live backend API | https://nyumba-link-1.onrender.com/api |
+| API health check | https://nyumba-link-1.onrender.com/api/health |
+
+**Deployment confirmed (4 December 2026):** the frontend is hosted on Vercel and the API on Render. The health check returns `{"ok":true,"service":"nyumbalink-api"}`, and `GET /api/listings` returns the seeded homes from MongoDB Atlas. Render's free tier sleeps when idle, so the first request after a pause can take about a minute.
+
+
 ## Project structure
 
 ```
