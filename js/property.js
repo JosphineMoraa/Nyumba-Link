@@ -95,9 +95,10 @@
     : "<li>No amenities listed</li>";
   const rooms = "<h2>Bedrooms and bathrooms</h2><p>Bedrooms: " + Nyumba.esc(Nyumba.bedroomLabel(listing)) + "</p><p>Bathrooms: " + Nyumba.esc(Nyumba.bathLabel(listing)) + "</p><p class=\"card-meta\">" + Nyumba.esc(listing.category) + "</p>";
   const amenityBlock = "<h2>Amenities</h2><ul class=\"amenity-list\">" + amenities + "</ul>";
-  const contact = listing.showContact && listing.contactPhone
-    ? "<h2>Contact</h2><p>" + Nyumba.esc(owner.name) + "</p><p>" + Nyumba.esc(owner.accountType) + "</p><p><a href=\"" + phoneHref(listing.contactPhone) + "\">" + Nyumba.esc(listing.contactPhone) + "</a></p>"
-    : "<h2>Contact</h2><p>The lister has not shared a phone number.</p>";
+  const authorisedPhone = Boolean(listing.showContact) && String(listing.contactPhone || "").trim();
+  const contact = authorisedPhone
+    ? "<h2>Landlord or agent</h2><p>" + Nyumba.esc(owner.name) + "</p><p>" + Nyumba.esc(owner.accountType) + "</p><p><a href=\"" + phoneHref(authorisedPhone) + "\">" + Nyumba.esc(authorisedPhone) + "</a></p>"
+    : "<h2>Landlord or agent</h2><p>No phone number has been authorised for this home.</p>";
   const backHref = Nyumba.roleKey(Nyumba.currentUser()) === "landlord" ? "list-property.html" : "categories.html";
   const backLabel = backHref === "list-property.html" ? "Back to your listings" : "Back to categories";
 
