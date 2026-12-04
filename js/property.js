@@ -5,6 +5,8 @@
   const section = document.getElementById("review-section");
   const summary = document.getElementById("rating-summary");
   const list = document.getElementById("review-list");
+  const feedback = document.getElementById("feedback-list");
+  const feedbackSection = document.getElementById("feedback-section");
   const form = document.getElementById("review-form");
   const gate = document.getElementById("review-gate");
   const message = document.getElementById("review-message");
@@ -18,6 +20,12 @@
   function getId(value) {
     if (!value) return "";
     return String(typeof value === "object" ? value._id || value.id || "" : value);
+  }
+
+  function getAuthor(review) {
+    return typeof review.author === "object" && review.author
+      ? review.author.name || "Resident"
+      : review.author || "Resident";
   }
 
   function phoneHref(phone) {
@@ -36,6 +44,15 @@
     return [];
   }
 
+  function normaliseReviews(result) {
+    return unwrapReviews(result).map(function (review) {
+      return {
+        ...review,
+        id: getId(review._id || review.id)
+      };
+    });
+  }
+
   function scoreRow(label, value) {
     return "<li><span>" + Nyumba.esc(label) +
       "</span><strong>" + Number(value || 0).toFixed(1) +
@@ -50,12 +67,12 @@
     });
 
     if (!visible.length) {
-      const reported = reviews.length - visible.length;
+      const reportedCount = reviews.length - visible.length;
 
       summary.innerHTML =
         "<p>No resident ratings yet. Be the first to share what this home is like.</p>" +
-        (reported
-          ? "<p>" + Nyumba.plural(reported, "review was reported and left out of the score.", "reviews were reported and left out of the score.") + "</p>"
+        (reportedCount
+          ? "<p>" + Nyumba.plural(reportedCount, "review was reported and left out of the score.", "reviews were reported and left out of the score.") + "</p>"
           : "");
 
       return;
@@ -98,6 +115,36 @@
         : "");
   }
 
+  function renderFeedback(rows) {
+    if (!feedback) return;
+
+    const notes = rows.filter(function (review) {
+      return !review.reported && String(review.neighbourhoodNote || "").trim();
+    });
+
+    const reported = rows.filter(function (review) {
+      return review.reported;
+    }).length;
+
+    if (!notes.length && !reported) {
+      feedback.innerHTML = "<p>No community feedback yet.</p>";
+      return;
+    }
+
+    const cards = notes.map(function (review) {
+      return "<article class=\"review-card\"><p class=\"post-meta\">" +
+        Nyumba.esc(getAuthor(review)) + " · " +
+        Nyumba.esc(Nyumba.formatDate(review.createdAt)) +
+        "</p><p>" + Nyumba.escText(review.neighbourhoodNote) + "</p></article>";
+    }).join("");
+
+    const withheld = reported
+      ? "<p>" + Nyumba.plural(reported, "reported note is not shown.", "reported notes are not shown.") + "</p>"
+      : "";
+
+    feedback.innerHTML = cards + withheld;
+  }
+
   function renderReviews() {
     if (!list) return;
 
@@ -106,6 +153,7 @@
 
     if (!reviews.length) {
       list.innerHTML = "<p>No reviews yet.</p>";
+      renderFeedback(reviews);
       return;
     }
 
@@ -113,10 +161,7 @@
       const reviewId = getId(review._id || review.id);
       const reviewUserId = getId(review.userId || review.user);
       const mine = userId && reviewUserId === userId;
-
-      const author = typeof review.author === "object"
-        ? review.author.name || "Resident"
-        : review.author || "Resident";
+      const author = getAuthor(review);
 
       const report = review.reported || mine
         ? ""
@@ -144,6 +189,8 @@
         (mine ? " · Your review" : "") +
         "</p>" + body + report + "</article>";
     }).join("");
+
+    renderFeedback(reviews);
   }
 
   function renderGate() {
@@ -184,20 +231,26 @@
   function renderProperty() {
     const owner = Nyumba.ownerOf(listing);
     const images = (listing.images || []).map(Nyumba.safeImage).filter(Boolean);
+    const place = [listing.neighbourhood, listing.location].filter(function (part) {
+      return String(part || "").trim();
+    }).join(" · ");
+    const description = String(listing.description || "").trim();
 
     const gallery = images.length
-      ? '<div class="gallery"><img id="gallery-main" src="' +
-        Nyumba.esc(images[0]) + '" alt="' +
-        Nyumba.esc(listing.title) + '">' +
+      ? "<div class=\"gallery\"><img id=\"gallery-main\" src=\"" + Nyumba.esc(images[0]) + "\" alt=\"" + Nyumba.esc(listing.title) + "\">" +
         (images.length > 1
-          ? '<div class="thumbs">' +
-            images.map(function (src, index) {
-              return '<button type="button" data-thumb="' + index +
-                '"><img src="' + Nyumba.esc(src) + '" alt=""></button>';
+          ? "<div class=\"thumbs\">" + images.map(function (src, index) {
+              return "<button type=\"button\" data-thumb=\"" + index + "\" aria-label=\"Show photo " + (index + 1) + "\"><img src=\"" + Nyumba.esc(src) + "\" alt=\"\"></button>";
             }).join("") + "</div>"
           : "") + "</div>"
-      : '<div class="media-fallback large">' +
-        Nyumba.esc(listing.category || "Property") + "</div>";
+      : "<div class=\"media-fallback large\">" + Nyumba.esc(listing.category || "Property") + "</div>";
+
+    const photos = "<h2>Photos</h2>" + gallery;
+
+    const descriptionHtml = "<h2>Description</h2><p>" +
+      (description
+        ? Nyumba.escText(description)
+        : "No description has been added for this home.") + "</p>";
 
     const amenities = (listing.amenities || []).length
       ? listing.amenities.map(function (item) {
@@ -205,42 +258,43 @@
         }).join("")
       : "<li>No amenities listed</li>";
 
-    const contact = listing.showContact && listing.contactPhone
-      ? "<h2>Contact</h2><p>" + Nyumba.esc(owner.name) +
-        "</p><p>" + Nyumba.esc(owner.accountType) +
-        '</p><p><a href="' + phoneHref(listing.contactPhone) + '">' +
-        Nyumba.esc(listing.contactPhone) + "</a></p>"
-      : "<h2>Contact</h2><p>The lister has not shared a phone number.</p>";
+    const rooms = "<h2>Bedrooms and bathrooms</h2><p>Bedrooms: " +
+      Nyumba.esc(Nyumba.bedroomLabel(listing)) +
+      "</p><p>Bathrooms: " + Nyumba.esc(Nyumba.bathLabel(listing)) +
+      "</p><p class=\"card-meta\">" + Nyumba.esc(listing.category || "") + "</p>";
 
-    const backHref =
-      Nyumba.roleKey(Nyumba.currentUser()) === "landlord"
-        ? "list-property.html"
-        : "categories.html";
+    const amenityBlock = "<h2>Amenities</h2><ul class=\"amenity-list\">" + amenities + "</ul>";
+
+    const authorisedPhone = Boolean(listing.showContact) && String(listing.contactPhone || "").trim();
+
+    const contact = authorisedPhone
+      ? "<h2>Landlord or agent</h2><p>" + Nyumba.esc(owner.name) +
+        "</p><p>" + Nyumba.esc(owner.accountType) +
+        "</p><p><a href=\"" + phoneHref(authorisedPhone) + "\">" +
+        Nyumba.esc(authorisedPhone) + "</a></p>"
+      : "<h2>Landlord or agent</h2><p>No phone number has been authorised for this home.</p>";
+
+    const backHref = Nyumba.roleKey(Nyumba.currentUser()) === "landlord"
+      ? "list-property.html"
+      : "categories.html";
 
     const backLabel = backHref === "list-property.html"
       ? "Back to your listings"
       : "Back to categories";
 
     article.innerHTML =
-      '<p><a href="' + backHref + '">' + backLabel +
-      '</a></p><div class="detail-layout"><div>' +
-      gallery +
+      "<p><a href=\"" + backHref + "\">" + backLabel + "</a></p>" +
+      "<div class=\"detail-layout\"><div>" + photos +
       "<h1>" + Nyumba.esc(listing.title) + "</h1>" +
-      '<p class="price-xl">' + Nyumba.money(listing.rent) +
-      ' <span class="card-meta">/ month</span></p>' +
-      '<p class="card-loc">' +
-      Nyumba.esc(listing.neighbourhood || listing.area || "") +
-      " · " + Nyumba.esc(listing.location || "") + "</p>" +
-      '<p><span class="status status-inline ' +
-      (listing.status === "Available" ? "status-ok" : "status-off") +
-      '">' + Nyumba.esc(listing.status) + "</span></p>" +
-      "<p>" + Nyumba.escText(listing.description || "") + "</p>" +
-      '<p class="card-meta">' +
-      Nyumba.esc(Nyumba.bedroomLabel(listing)) + " · " +
-      Nyumba.esc(Nyumba.bathLabel(listing)) + " · " +
-      Nyumba.esc(listing.category || "") + "</p>" +
-      '<ul class="amenity-list">' + amenities +
-      '</ul></div><aside class="detail-aside"><div class="panel">' +
+      "<p class=\"price-xl\"><span class=\"card-meta\">Rent</span> " +
+      Nyumba.money(listing.rent) +
+      " <span class=\"card-meta\">/ month</span></p>" +
+      "<p class=\"card-loc\">Location: " + Nyumba.esc(place || "Not listed") + "</p>" +
+      "<p><span class=\"status status-inline " +
+      (listing.status === "Available" ? "status-ok" : "status-off") + "\">" +
+      Nyumba.esc(listing.status) + "</span></p>" +
+      descriptionHtml + rooms + amenityBlock +
+      "</div><aside class=\"detail-aside\"><div class=\"panel\">" +
       contact + "</div></aside></div>";
 
     const mainImage = document.getElementById("gallery-main");
@@ -260,6 +314,7 @@
     if (!listingId) {
       article.innerHTML = "<p>No property ID was provided.</p>";
       if (section) section.hidden = true;
+      if (feedbackSection) feedbackSection.hidden = true;
       return;
     }
 
@@ -284,12 +339,7 @@
         throw new Error(reviewResult.error || "Could not load reviews.");
       }
 
-      reviews = unwrapReviews(reviewResult).map(function (review) {
-        return {
-          ...review,
-          id: getId(review._id || review.id)
-        };
-      });
+      reviews = normaliseReviews(reviewResult);
 
       document.title = listing.title + " | NyumbaLink";
 
@@ -299,6 +349,7 @@
       renderGate();
 
       if (section) section.hidden = false;
+      if (feedbackSection) feedbackSection.hidden = false;
 
     } catch (error) {
       console.error("Property loading error:", error);
@@ -309,6 +360,7 @@
         '<a class="btn" href="categories.html">Browse categories</a></div>';
 
       if (section) section.hidden = true;
+      if (feedbackSection) feedbackSection.hidden = true;
     }
   }
 
@@ -349,12 +401,7 @@
           throw new Error(refreshed.error || "Review submitted, but could not refresh reviews.");
         }
 
-        reviews = unwrapReviews(refreshed).map(function (review) {
-          return {
-            ...review,
-            id: getId(review._id || review.id)
-          };
-        });
+        reviews = normaliseReviews(refreshed);
 
         form.reset();
 
@@ -392,12 +439,7 @@
           throw new Error(refreshed.error || "Could not refresh reviews.");
         }
 
-        reviews = unwrapReviews(refreshed).map(function (review) {
-          return {
-            ...review,
-            id: getId(review._id || review.id)
-          };
-        });
+        reviews = normaliseReviews(refreshed);
 
         Nyumba.showBanner(
           message,

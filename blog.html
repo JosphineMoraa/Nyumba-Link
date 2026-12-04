@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#155aab">
+  <meta name="description" content="Share experiences, ask questions and connect with your NyumbaLink neighbourhood community.">
+  <title>Community Blog | NyumbaLink</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">
+        <svg class="logo-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <path fill="currentColor" d="M6 15.2 16 6l10 9.2V26H20v-7h-8v7H6V15.2z"/>
+        </svg>
+        NyumbaLink
+      </a>
+
+      <input class="nav-toggle" type="checkbox" id="nav-toggle">
+      <label class="nav-burger" for="nav-toggle">Menu</label>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li data-nav="categories"><a href="categories.html">Categories</a></li>
+          <li data-nav="list"><a href="list-property.html">List property</a></li>
+          <li><a href="blog.html" aria-current="page">Blog</a></li>
+        </ul>
+      </nav>
+
+      <a class="account-link" href="account.html">Sign in</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-intro">
+      <div class="wrap">
+        <p class="kicker">NyumbaLink Community</p>
+        <h1>Neighbourhood conversations</h1>
+        <p class="lede">
+          Share your experiences, ask questions and help others
+          make informed housing decisions.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="form-card">
+          <p class="kicker">Join the conversation</p>
+          <h2>Share with the community</h2>
+          <p>Have an experience, question or neighbourhood update? Let others know.</p>
+
+          <div id="post-message" class="banner" role="status" aria-live="polite" hidden></div>
+
+          <form id="post-form">
+            <div class="form-grid">
+              <label class="field">
+                Post type
+                <select name="type" required>
+                  <option value="">Choose a post type</option>
+                  <option value="Experience">Experience</option>
+                  <option value="Available property">Available property</option>
+                  <option value="Question">Question</option>
+                  <option value="Neighbourhood">Neighbourhood</option>
+                </select>
+              </label>
+
+              <label class="field wide">
+                Post title
+                <input
+                  type="text"
+                  name="title"
+                  placeholder="What would you like to share?"
+                  required
+                  minlength="4"
+                >
+              </label>
+
+              <label class="field wide">
+                Your post
+                <textarea
+                  name="body"
+                  rows="5"
+                  placeholder="Share your experience or ask the community..."
+                  required
+                  minlength="12"
+                ></textarea>
+              </label>
+            </div>
+
+            <button class="btn" type="submit">Publish post</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">Community feed</p>
+        <h2 class="section-title">Recent discussions</h2>
+
+        <div id="feed" class="stack" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">NyumbaLink</p>
+        <p class="footer-tag">Find a home. Connect. Share. Belong.</p>
+        <h2 class="footer-heading">About us</h2>
+        <p>House hunters, landlords and residents share homes, reviews and neighbourhood notes.</p>
+      </div>
+
+      <nav aria-label="Information">
+        <h2 class="footer-heading">Information</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="blog.html">Community blog</a></li>
+          <li><a href="account.html">Account</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <!--
+<script src="js/store.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/blog.js"></script>
+-->
+</body>
+</html>
