@@ -1,68 +1,248 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#155aab">
+  <meta name="description" content="NyumbaLink helps house hunters, landlords, agents and residents share homes, reviews and neighbourhood notes.">
   <title>NyumbaLink | Find a home. Connect. Belong.</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-
 <body>
-
-  <header>
-    <h1>NyumbaLink</h1>
-
-    <nav>
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#about">About Us</a></li>
-      </ul>
-    </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <noscript><p class="noscript">Turn on JavaScript to search homes, post listings and join the community. Saved data stays in this browser.</p></noscript>
+  <!-- Moraa: Create the navigation bar linking to the main application sections. -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">
+        <svg class="logo-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M6 15.2 16 6l10 9.2V26H20v-7h-8v7H6V15.2z"/></svg>
+        NyumbaLink
+      </a>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle">
+      <label class="nav-burger" for="nav-toggle">Menu</label>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li data-nav="categories"><a href="categories.html">Categories</a></li>
+          <li data-nav="list"><a href="list-property.html">List property</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </nav>
+      <!-- Kevin: Build registration, login and basic user profile interfaces. -->
+      <a class="account-link" href="account.html">Sign in</a>
+    </div>
   </header>
 
-  <main>
-    <section id="home">
-      <h2>Find a home. Connect. Share. Belong.</h2>
-      <p>
-        NyumbaLink connects house hunters, landlords, agents and residents,
-        helping people discover suitable homes and learn more about their communities.
-      </p>
+  <main id="main">
+    <!-- Moraa: Build the landing page introducing NyumbaLink and its purpose. -->
+    <section class="hero">
+      <div class="hero-orb sky" aria-hidden="true"></div>
+      <div class="hero-orb deep" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">IYF Weekend Academy · Season 12</p>
+          <h1>Find a home. Connect. Share. Belong.</h1>
+          <p class="lede">NyumbaLink is a community-powered platform where house hunters find homes with confidence through shared posts, reviews and discussions.</p>
+          <!-- Carlos: Build a search bar for finding houses by title or location. -->
+          <form class="hero-search seeker-only" action="categories.html" method="get">
+            <label>Where in Kenya?
+              <input type="search" name="q" placeholder="Title, estate or town">
+            </label>
+            <label>Category
+              <select name="type">
+                <option value="">Any type</option>
+                <option>Bedsitter</option>
+                <option>Studio</option>
+                <option>1 BR</option>
+                <option>2 BR</option>
+                <option>3 BR</option>
+                <option>4 BR+</option>
+                <option>Maisonette</option>
+                <option>Bungalow</option>
+              </select>
+            </label>
+            <label>Max rent (KES)
+              <input type="number" name="max" min="0" step="500" placeholder="No limit">
+            </label>
+            <button class="btn" type="submit">Search</button>
+          </form>
+          <p class="popular seeker-only"><span>Popular</span>
+            <a class="chip" href="categories.html?area=Umoja">Umoja</a>
+            <a class="chip" href="categories.html?area=Kasarani">Kasarani</a>
+            <a class="chip" href="categories.html?area=Rongai">Rongai</a>
+            <a class="chip" href="categories.html?area=Kilimani">Kilimani</a>
+            <a class="chip" href="categories.html?area=Ruaka">Ruaka</a>
+            <a class="chip" href="categories.html?area=Karen">Karen</a>
+          </p>
+        </div>
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=70" alt="Apartment buildings with rows of balconies">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=70" alt="A light-filled living room in a family home">
+        </div>
+      </div>
     </section>
 
-    <section id="features">
-      <h2>What NyumbaLink Offers</h2>
-
-      <article>
-        <h3>Post a vacant house</h3>
-        <p>Share house details, rent information, photos and amenities.</p>
-      </article>
-
-      <article>
-        <h3>Search what you can afford</h3>
-        <p>Discover homes based on your budget and housing needs.</p>
-      </article>
-
-      <article>
-        <h3>Hear from residents</h3>
-        <p>Learn about water availability, security and property conditions.</p>
-      </article>
+    <section class="stat-band">
+      <div class="wrap">
+        <ul class="stat-row">
+          <li><strong data-stat="homes">0</strong><span>Homes shared</span></li>
+          <li><strong data-stat="areas">0</strong><span>Neighbourhoods</span></li>
+          <li><strong data-stat="reviews">0</strong><span>Resident reviews</span></li>
+          <li><strong data-stat="posts">0</strong><span>Blog posts</span></li>
+        </ul>
+      </div>
     </section>
 
-    <section id="about">
-      <h2>About NyumbaLink</h2>
-      <p>
-        House hunting can be stressful when information is difficult to trust.
-        NyumbaLink brings people together to share useful experiences and make
-        finding a suitable home easier.
-      </p>
+    <!-- Moraa: Add an introduction explaining how the platform connects house hunters and communities. -->
+    <section class="section">
+      <div class="wrap intro-grid">
+        <div>
+          <p class="kicker">Who it is for</p>
+          <h2 class="section-title">House hunters, landlords, agents and residents</h2>
+          <p>A hunter can read what water and security are really like before viewing. A landlord or agent can post a vacant house. A resident can answer a question about the street. The same community holds the listing and the conversation.</p>
+          <div class="audience-grid">
+            <article><h3>Hunters</h3><p>Search by what you can afford and read reviews first.</p></article>
+            <article><h3>Landlords</h3><p>Share a vacant home with the people who will live nearby.</p></article>
+            <article><h3>Agents</h3><p>Post the rent, the photos and a phone number when you choose to.</p></article>
+            <article><h3>Community members</h3><p>Ask questions, share neighbourhood notes and reply on the blog.</p></article>
+          </div>
+        </div>
+        <aside class="panel ice">
+          <!-- Belinda: Display posts with the contributor's name and publication date. -->
+          <p class="kicker">Blog</p>
+          <h2>Notes from people who live there</h2>
+          <ul class="post-tease" id="home-posts"></ul>
+          <a href="blog.html">Open the blog</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">The problem</p>
+        <h2 class="section-title">House hunting is stressful and risky</h2>
+        <div class="problem-grid">
+          <article><strong>01</strong><h3>Who</h3><p>House hunters, especially those looking for affordable homes.</p></article>
+          <article><strong>02</strong><h3>What goes wrong</h3><p>Little trusted information on water, security or the neighbourhood.</p></article>
+          <article><strong>03</strong><h3>Today</h3><p>People ask friends, agents and social media groups.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section seeker-only">
+      <div class="wrap">
+        <p class="kicker">Categories</p>
+        <h2 class="section-title">Start with the kind of home you need</h2>
+        <div class="category-grid">
+          <a class="category-tile" href="categories.html?type=Bedsitter"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=70" alt=""><span>Bedsitter<small data-count="Bedsitter">0 homes</small></span></a>
+          <a class="category-tile" href="categories.html?type=Studio"><img src="https://images.unsplash.com/photo-1536376072261-38c75010e6c9?auto=format&fit=crop&w=800&q=70" alt=""><span>Studio<small data-count="Studio">0 homes</small></span></a>
+          <a class="category-tile" href="categories.html?type=1%20BR"><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=70" alt=""><span>1 BR<small data-count="1 BR">0 homes</small></span></a>
+          <a class="category-tile" href="categories.html?type=2%20BR"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=70" alt=""><span>2 BR<small data-count="2 BR">0 homes</small></span></a>
+          <a class="category-tile" href="categories.html?type=3%20BR"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=70" alt=""><span>3 BR<small data-count="3 BR">0 homes</small></span></a>
+          <a class="category-tile" href="categories.html?type=4%20BR%2B"><img src="https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=800&q=70" alt=""><span>4 BR+<small data-count="4 BR+">0 homes</small></span></a>
+          <a class="category-tile" href="categories.html?type=Maisonette"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=70" alt=""><span>Maisonette<small data-count="Maisonette">0 homes</small></span></a>
+          <a class="category-tile" href="categories.html?type=Bungalow"><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=70" alt=""><span>Bungalow<small data-count="Bungalow">0 homes</small></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">Listings</p>
+        <h2 class="section-title">Recently shared homes</h2>
+        <!-- Stacy: Display submitted properties as listing cards. -->
+        <div id="featured-grid" class="listing-grid"></div>
+      </div>
+    </section>
+
+    <section class="section lister-only">
+      <div class="wrap">
+        <div class="cta-band">
+          <div>
+            <h2>Have a vacant house?</h2>
+            <p>Post the rent, the photos and what a resident should know before they visit.</p>
+          </div>
+          <a class="btn" href="list-property.html">List property</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moraa: Build the About section and footer. -->
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div>
+          <p class="kicker">About</p>
+          <h2 class="section-title">More than a listing board</h2>
+          <p>House hunting is stressful when information is hard to trust. People still ask friends, agents and social media groups, and they rarely get a straight answer about water, security or the street itself.</p>
+          <blockquote class="pullquote">NyumbaLink is more than a property listing platform; it is a community where people connect, exchange information and help one another make better housing decisions.</blockquote>
+        </div>
+        <aside class="panel sky">
+          <p class="kicker">Array of seven</p>
+          <p>Find a home. Connect. Share. Belong.</p>
+          <p>Built as a CommunityHub for house hunters, landlords, agents and residents.</p>
+        </aside>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 NyumbaLink. All rights reserved.</p>
+  <!-- Moraa: Build the About section and footer. -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">NyumbaLink</p>
+        <p class="footer-tag">Find a home. Connect. Share. Belong.</p>
+        <h2 class="footer-heading">About us</h2>
+        <p>House hunters, landlords and residents share homes, reviews and neighbourhood notes.</p>
+        <h2 class="footer-heading">Contact</h2>
+        <p>Nairobi, Kenya</p>
+        <p><a href="blog.html">Write to the community on the blog</a></p>
+      </div>
+      <nav aria-label="Information">
+        <h2 class="footer-heading">Information</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About us</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="account.html">Account</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Helpful links">
+        <h2 class="footer-heading">Helpful links</h2>
+        <ul>
+          <li data-nav="categories"><a href="categories.html">Categories</a></li>
+          <li data-nav="list"><a href="list-property.html">List property</a></li>
+          <li><a href="blog.html">Neighbourhood notes</a></li>
+          <li><a href="account.html">Sign in</a></li>
+        </ul>
+      </nav>
+      <form class="footer-subscribe" id="footer-subscribe" autocomplete="off">
+        <h2 class="footer-heading">Stay in the loop</h2>
+        <p>Leave an email on this device if you want a reminder to check the blog.</p>
+        <label class="subscribe-row">
+          <span class="visually-hidden">Email</span>
+          <input type="email" name="subscribeEmail" required placeholder="Enter your email" autocomplete="off">
+          <button class="btn" type="submit">Subscribe</button>
+        </label>
+        <p id="subscribe-note" class="subscribe-note" hidden></p>
+      </form>
+    </div>
+    <div class="footer-bottom">
+      <div class="socials">
+        <a href="blog.html" aria-label="Blog"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 5h16v2H4zm0 6h10v2H4zm0 6h16v2H4z"/></svg></a>
+        <a href="index.html#about" aria-label="About NyumbaLink"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 3 3 10h2v9h6v-6h2v6h6v-9h2L12 3z"/></svg></a>
+        <a href="account.html" aria-label="Account"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4 0-7 2-7 4v2h14v-2c0-2-3-4-7-4z"/></svg></a>
+        <a href="blog.html" aria-label="Community posts"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></a>
+      </div>
+      <p class="footer-copy">&copy; 2026 NyumbaLink. All rights reserved.</p>
+    </div>
   </footer>
-
+  <!-- Kevin: Integrate everyone's components into one application. -->
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>
-```
