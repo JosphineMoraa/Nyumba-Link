@@ -78,7 +78,20 @@
 - [#7](https://github.com/JosphineMoraa/Nyumba-Link/pull/7) - Task 2: Display property images, description, rent and location
 
 ### Antony Shisia (@antonyshisia)
-
+## Antony Shisia ([@antonyshisia](https://github.com/antonyshisia))
+ 
+| PR | Contribution | link | 
+|----|--------------|-------| 
+| #1 | Added a page for each listed home | (https://github.com/JosphineMoraa/Nyumba-Link/pull/1)
+| #2 | Remove the task ownership comments | (https://github.com/JosphineMoraa/Nyumba-Link/pull/2)
+| #7 | Task 2: Display property images, description, rent and location | (https://github.com/JosphineMoraa/Nyumba-Link/pull/7)
+| #8 | Task 3: Include bedrooms, bathrooms and available amenities | (https://github.com/JosphineMoraa/Nyumba-Link/pull/8)
+| #10 | Show the landlord or agent phone only when it is authorised | (https://github.com/JosphineMoraa/Nyumba-Link/pull/10)
+| #13 | Separate property reviews from community feedback | (https://github.com/JosphineMoraa/Nyumba-Link/pull/13)
+| #14 | Separate property reviews from community feedback | (https://github.com/JosphineMoraa/Nyumba-Link/pull/14)
+| #15 | Feature/task 3 rooms amenities | (https://github.com/JosphineMoraa/Nyumba-Link/pull/15)
+| #16 | Feature/remove task comments | (https://github.com/JosphineMoraa/Nyumba-Link/pull/16)
+ 
 - **PRs opened:**
  
 - **PRs merged:**
