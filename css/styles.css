@@ -1,0 +1,166 @@
+
+:root {
+  --blue: #155aab;
+  --blue-deep: #0b3f86;
+  --azure: #1f6ec4;
+  --ink: #10283f;
+  --muted: #3e5870;
+  --line: #c9dced;
+  --sky: #d7e8fa;
+  --ice: #e7f1fb;
+  --paper: #f7fbfe;
+  --white: #ffffff;
+  --navy: #07182c;
+  --shadow: 0 18px 44px rgba(16, 40, 70, 0.1);
+  --radius: 22px;
+  --max: 1120px;
+  --sans: "Segoe UI", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.6;
+}
+
+header {
+  background: linear-gradient(135deg, var(--blue-deep), var(--azure));
+  color: var(--white);
+  padding: 35px 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+}
+
+header p {
+  margin: 8px 0 20px;
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  display: inline-block;
+  color: var(--white);
+  text-decoration: none;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 30px;
+  transition: background 0.2s ease;
+}
+
+nav a:hover {
+  background: var(--white);
+  color: var(--blue-deep);
+}
+
+main {
+  max-width: var(--max);
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+section {
+  background: var(--white);
+  margin-bottom: 28px;
+  padding: 35px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+section h2 {
+  color: var(--blue-deep);
+  margin-top: 0;
+}
+
+#home {
+  background: linear-gradient(135deg, var(--ice), var(--white));
+  padding: 55px 35px;
+}
+
+#home p {
+  max-width: 750px;
+}
+
+#features article,
+#communityhub article {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 16px;
+}
+
+article h3 {
+  color: var(--blue);
+  margin-top: 0;
+}
+
+footer {
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 45px;
+}
+
+footer p {
+  margin: 5px;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 2rem;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  nav a {
+    width: 200px;
+  }
+
+  section {
+    padding: 22px;
+  }
+
+  #home {
+    padding: 30px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+``
