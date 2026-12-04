@@ -437,12 +437,18 @@ const Nyumba = (function () {
     };
   }
 
-  function currentUser() {
-    return publicUser(state.users.find(function (user) {
-      return user.id === state.sessionUserId;
-    }));
+function currentUser() {
+  if (
+    window.NyumbaApi &&
+    typeof window.NyumbaApi.cachedUser === "function"
+  ) {
+    return window.NyumbaApi.cachedUser();
   }
 
+  return publicUser(state.users.find(function (user) {
+    return user.id === state.sessionUserId;
+  }));
+}
   function register(input) {
     const email = String(input.email || "").trim().toLowerCase();
     const name = String(input.name || "").trim();
