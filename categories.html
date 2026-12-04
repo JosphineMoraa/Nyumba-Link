@@ -15,7 +15,6 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <noscript><p class="noscript">Turn on JavaScript to search homes, post listings and join the community. Saved data stays in this browser.</p></noscript>
-  <!-- Moraa: Create the navigation bar linking to the main application sections. -->
   <header class="site-header">
     <div class="header-inner">
       <a class="logo" href="index.html">
@@ -32,7 +31,6 @@
           <li><a href="blog.html">Blog</a></li>
         </ul>
       </nav>
-      <!-- Kevin: Build registration, login and basic user profile interfaces. -->
       <a class="account-link" href="account.html">Sign in</a>
     </div>
   </header>
@@ -48,7 +46,6 @@
     <section class="section">
       <div class="wrap">
         <form id="filter-form" class="filter-form" action="categories.html" method="get">
-          <!-- Carlos: Build a search bar for finding houses by title or location. -->
           <label class="field">Search by title or location
             <input type="search" name="q" placeholder="Title, estate or town">
           </label>
@@ -66,7 +63,6 @@
                 <option>Bungalow</option>
               </select>
             </label>
-            <!-- Carlos: Implement filters for rent range and neighbourhood. -->
             <label class="field">Neighbourhood
               <select name="area">
                 <option value="">Any neighbourhood</option>
@@ -89,7 +85,6 @@
               <input type="number" name="max" min="0" step="500">
             </label>
           </div>
-          <!-- Carlos: Allow filtering by bedrooms and amenities. -->
           <div class="filter-grid">
             <label class="field">Bedrooms
               <select name="beds">
@@ -112,7 +107,6 @@
             <label class="chip-check"><input type="checkbox" name="amenity" value="Balcony"> Balcony</label>
             <label class="chip-check"><input type="checkbox" name="amenity" value="Furnished"> Furnished</label>
           </div>
-          <!-- Carlos: Add sorting options such as lowest rent and newest listings. -->
           <div class="filter-actions">
             <label class="field">Sort
               <select name="sort">
@@ -125,9 +119,7 @@
           </div>
         </form>
         <p id="result-count" class="result-line" aria-live="polite"></p>
-        <!-- Stacy: Display submitted properties as listing cards. -->
         <div id="listing-grid" class="listing-grid"></div>
-        <!-- Carlos: Display appropriate messages when no matching properties are found. -->
         <div id="empty-message" class="empty-state" hidden>
           <h2>No matching properties are found</h2>
           <p>Try another title, neighbourhood, or a wider rent range.</p>
@@ -136,7 +128,6 @@
     </section>
   </main>
 
-  <!-- Moraa: Build the About section and footer. -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
@@ -187,7 +178,6 @@
       <p class="footer-copy">&copy; 2026 NyumbaLink. All rights reserved.</p>
     </div>
   </footer>
-  <!-- Kevin: Integrate everyone's components into one application. -->
   <script src="js/store.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/categories.js"></script>

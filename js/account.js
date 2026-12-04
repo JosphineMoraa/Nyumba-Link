@@ -1,4 +1,3 @@
-// Kevin: Display relevant user activity, such as submitted listings and reviews.
 "use strict";
 
 (function () {

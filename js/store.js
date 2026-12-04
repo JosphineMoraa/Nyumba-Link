@@ -1,4 +1,3 @@
-// Kevin: Integrate everyone's components into one application.
 "use strict";
 
 const Nyumba = (function () {
