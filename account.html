@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#155aab">
+  <meta name="description" content="Create a NyumbaLink account, sign in, and see your listings and reviews.">
+  <title>Account | NyumbaLink</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <noscript><p class="noscript">Turn on JavaScript to search homes, post listings and join the community. Saved data stays in this browser.</p></noscript>
+  <!-- Moraa: Create the navigation bar linking to the main application sections. -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">
+        <svg class="logo-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M6 15.2 16 6l10 9.2V26H20v-7h-8v7H6V15.2z"/></svg>
+        NyumbaLink
+      </a>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle">
+      <label class="nav-burger" for="nav-toggle">Menu</label>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li data-nav="categories"><a href="categories.html">Categories</a></li>
+          <li data-nav="list"><a href="list-property.html">List property</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </nav>
+      <!-- Kevin: Build registration, login and basic user profile interfaces. -->
+      <a class="account-link" href="account.html">Sign in</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-intro">
+      <div class="wrap">
+        <p class="eyebrow">NyumbaLink</p>
+        <h1 id="account-title">Sign in</h1>
+        <p class="lede" id="account-lede">Sign in first. A house hunter goes to categories. A landlord or agent goes to list a property. A community member goes to the blog.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <!-- Kevin: Build registration, login and basic user profile interfaces. -->
+        <div id="auth-panels" class="auth-grid">
+          <form id="login-form" class="form-card" autocomplete="off">
+            <h2>Sign in</h2>
+            <label class="field">Email
+              <input name="email" type="email" required autocomplete="off">
+            </label>
+            <label class="field">Password
+              <input name="password" type="password" required minlength="6" autocomplete="off">
+            </label>
+            <button class="btn" type="submit">Sign in</button>
+          </form>
+          <form id="register-form" class="form-card" autocomplete="off">
+            <h2>Register</h2>
+            <label class="field">Full name
+              <input name="name" required minlength="2" maxlength="60" autocomplete="off">
+            </label>
+            <label class="field">Email
+              <input name="email" type="email" required autocomplete="off">
+            </label>
+            <label class="field">Phone
+              <input name="phone" type="tel" maxlength="20" autocomplete="off">
+            </label>
+            <!-- Kevin: Include account types for house hunters, landlords/agents and community members. -->
+            <label class="field">Account type
+              <select name="accountType" id="account-type" required>
+                <option value="">Choose an account type</option>
+                <option>House hunter</option>
+                <option>Landlord / agent</option>
+                <option>Community member</option>
+              </select>
+            </label>
+            <p id="role-help" class="role-help">House hunters browse categories and review homes. Landlords and agents list vacant houses. Community members ask questions and share neighbourhood notes on the blog.</p>
+            <label class="field">Password
+              <input name="password" type="password" required minlength="6" autocomplete="off">
+            </label>
+            <label class="field">Confirm password
+              <input name="confirm" type="password" required minlength="6" autocomplete="off">
+            </label>
+            <button class="btn" type="submit">Create account</button>
+          </form>
+        </div>
+        <p id="auth-message" class="banner" hidden role="status"></p>
+
+        <!-- Kevin: Display relevant user activity, such as submitted listings and reviews. -->
+        <section id="profile" class="profile-card" hidden>
+          <p class="kicker" id="profile-type"></p>
+          <h2 id="profile-name"></h2>
+          <p id="profile-list-note"></p>
+          <div class="hero-actions">
+            <a class="btn lister-only" href="list-property.html">List property</a>
+            <a class="btn secondary seeker-only" href="categories.html">Browse categories</a>
+            <a class="btn secondary" href="blog.html">Blog</a>
+            <button class="btn secondary" id="logout" type="button">Log out</button>
+          </div>
+          <div class="lister-only">
+            <h3>Your listings</h3>
+            <div id="my-listings" class="activity-list"></div>
+          </div>
+          <h3>Your reviews</h3>
+          <div id="my-reviews" class="activity-list"></div>
+          <p><button class="btn ghost" id="reset-demo" type="button">Restore starter homes and posts</button></p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Moraa: Build the About section and footer. -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">NyumbaLink</p>
+        <p class="footer-tag">Find a home. Connect. Share. Belong.</p>
+        <h2 class="footer-heading">About us</h2>
+        <p>House hunters, landlords and residents share homes, reviews and neighbourhood notes.</p>
+        <h2 class="footer-heading">Contact</h2>
+        <p>Nairobi, Kenya</p>
+        <p><a href="blog.html">Write to the community on the blog</a></p>
+      </div>
+      <nav aria-label="Information">
+        <h2 class="footer-heading">Information</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About us</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="account.html">Account</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Helpful links">
+        <h2 class="footer-heading">Helpful links</h2>
+        <ul>
+          <li data-nav="categories"><a href="categories.html">Categories</a></li>
+          <li data-nav="list"><a href="list-property.html">List property</a></li>
+          <li><a href="blog.html">Neighbourhood notes</a></li>
+          <li><a href="account.html">Sign in</a></li>
+        </ul>
+      </nav>
+      <form class="footer-subscribe" id="footer-subscribe" autocomplete="off">
+        <h2 class="footer-heading">Stay in the loop</h2>
+        <p>Leave an email on this device if you want a reminder to check the blog.</p>
+        <label class="subscribe-row">
+          <span class="visually-hidden">Email</span>
+          <input type="email" name="subscribeEmail" required placeholder="Enter your email" autocomplete="off">
+          <button class="btn" type="submit">Subscribe</button>
+        </label>
+        <p id="subscribe-note" class="subscribe-note" hidden></p>
+      </form>
+    </div>
+    <div class="footer-bottom">
+      <div class="socials">
+        <a href="blog.html" aria-label="Blog"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 5h16v2H4zm0 6h10v2H4zm0 6h16v2H4z"/></svg></a>
+        <a href="index.html#about" aria-label="About NyumbaLink"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 3 3 10h2v9h6v-6h2v6h6v-9h2L12 3z"/></svg></a>
+        <a href="account.html" aria-label="Account"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4 0-7 2-7 4v2h14v-2c0-2-3-4-7-4z"/></svg></a>
+        <a href="blog.html" aria-label="Community posts"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></a>
+      </div>
+      <p class="footer-copy">&copy; 2026 NyumbaLink. All rights reserved.</p>
+    </div>
+  </footer>
+  <!-- Kevin: Integrate everyone's components into one application. -->
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/account.js"></script>
+</body>
+</html>
