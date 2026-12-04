@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#155aab">
+  <meta name="description" content="List a vacant house on NyumbaLink with rent, photos, amenities and availability.">
+  <title>List property | NyumbaLink</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <noscript><p class="noscript">Turn on JavaScript to search homes, post listings and join the community. Saved data stays in this browser.</p></noscript>
+  <!-- Moraa: Create the navigation bar linking to the main application sections. -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">
+        <svg class="logo-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M6 15.2 16 6l10 9.2V26H20v-7h-8v7H6V15.2z"/></svg>
+        NyumbaLink
+      </a>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle">
+      <label class="nav-burger" for="nav-toggle">Menu</label>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li data-nav="categories"><a href="categories.html">Categories</a></li>
+          <li data-nav="list"><a href="list-property.html" aria-current="page">List property</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </nav>
+      <!-- Kevin: Build registration, login and basic user profile interfaces. -->
+      <a class="account-link" href="account.html">Sign in</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-intro">
+      <div class="wrap">
+        <p class="eyebrow">List property</p>
+        <h1 id="list-heading">Post a vacant house</h1>
+        <p class="lede">Landlords and agents post a vacant house here. House hunters browse categories, and community members use the blog.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <!-- Stacy: Build a form allowing landlords, agents and community members to post vacant houses. -->
+        <form id="listing-form" class="form-card">
+          <!-- Stacy: Include property title, description, rent, location, bedrooms and amenities. -->
+          <div class="form-grid">
+            <label class="field wide">Property title
+              <input name="title" required minlength="4" maxlength="80" placeholder="Bedsitter near the stage">
+            </label>
+            <label class="field wide">Description
+              <textarea name="description" required minlength="20" maxlength="800" rows="5" placeholder="What should a hunter know before they visit?"></textarea>
+            </label>
+            <label class="field">Monthly rent (KES)
+              <input name="rent" type="number" required min="1" step="100">
+            </label>
+            <label class="field">Location
+              <input name="location" required maxlength="120" placeholder="Estate, road or landmark">
+            </label>
+            <label class="field">Neighbourhood
+              <select name="neighbourhood" required>
+                <option value="">Choose a neighbourhood</option>
+                <option>Kahawa</option>
+                <option>Karen</option>
+                <option>Kasarani</option>
+                <option>Kilimani</option>
+                <option>Kitengela</option>
+                <option>Rongai</option>
+                <option>Ruaka</option>
+                <option>South B</option>
+                <option>Umoja</option>
+                <option>Westlands</option>
+              </select>
+            </label>
+            <label class="field">Category
+              <select name="category" required>
+                <option value="">Choose a category</option>
+                <option>Bedsitter</option>
+                <option>Studio</option>
+                <option>1 BR</option>
+                <option>2 BR</option>
+                <option>3 BR</option>
+                <option>4 BR+</option>
+                <option>Maisonette</option>
+                <option>Bungalow</option>
+              </select>
+            </label>
+            <label class="field">Bedrooms
+              <input name="bedrooms" type="number" required min="0" max="20" value="0">
+            </label>
+            <!-- Antony: Include bedrooms, bathrooms and available amenities. -->
+            <label class="field">Bathrooms
+              <input name="bathrooms" type="number" required min="0" max="20" value="1">
+            </label>
+            <!-- Stacy: Include availability status and allow listing owners to update their listings. -->
+            <label class="field">Availability
+              <select name="status">
+                <option>Available</option>
+                <option>Taken</option>
+              </select>
+            </label>
+          </div>
+          <p class="hint">Amenities</p>
+          <div class="check-grid">
+            <label class="chip-check"><input type="checkbox" name="amenity" value="Parking"> Parking</label>
+            <label class="chip-check"><input type="checkbox" name="amenity" value="Water tank"> Water tank</label>
+            <label class="chip-check"><input type="checkbox" name="amenity" value="Borehole"> Borehole</label>
+            <label class="chip-check"><input type="checkbox" name="amenity" value="Security"> Security</label>
+            <label class="chip-check"><input type="checkbox" name="amenity" value="Wi-Fi"> Wi-Fi</label>
+            <label class="chip-check"><input type="checkbox" name="amenity" value="Balcony"> Balcony</label>
+            <label class="chip-check"><input type="checkbox" name="amenity" value="Furnished"> Furnished</label>
+          </div>
+          <!-- Stacy: Allow users to upload property images. -->
+          <label class="field">Photos
+            <input name="photos" type="file" accept="image/*" multiple>
+          </label>
+          <p class="hint">Up to 3 photos. They stay in this browser with the listing. Leave this empty when editing if you want to keep the current photos.</p>
+          <div id="photo-preview" class="photo-preview"></div>
+          <!-- Antony: Display landlord or agent contact information where authorised. -->
+          <label class="chip-check"><input type="checkbox" name="showContact"> Share my phone on this listing</label>
+          <label class="field">Phone
+            <input name="contactPhone" type="tel" maxlength="20" placeholder="07XX XXX XXX">
+          </label>
+          <button class="btn" type="submit">Publish listing</button>
+        </form>
+        <p id="form-message" class="banner" hidden role="status"></p>
+
+        <section class="section">
+          <h2>Your listings</h2>
+          <p id="own-message" class="banner" hidden role="status"></p>
+          <div id="own-listings" class="own-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Moraa: Build the About section and footer. -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">NyumbaLink</p>
+        <p class="footer-tag">Find a home. Connect. Share. Belong.</p>
+        <h2 class="footer-heading">About us</h2>
+        <p>House hunters, landlords and residents share homes, reviews and neighbourhood notes.</p>
+        <h2 class="footer-heading">Contact</h2>
+        <p>Nairobi, Kenya</p>
+        <p><a href="blog.html">Write to the community on the blog</a></p>
+      </div>
+      <nav aria-label="Information">
+        <h2 class="footer-heading">Information</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About us</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="account.html">Account</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Helpful links">
+        <h2 class="footer-heading">Helpful links</h2>
+        <ul>
+          <li data-nav="categories"><a href="categories.html">Categories</a></li>
+          <li data-nav="list"><a href="list-property.html">List property</a></li>
+          <li><a href="blog.html">Neighbourhood notes</a></li>
+          <li><a href="account.html">Sign in</a></li>
+        </ul>
+      </nav>
+      <form class="footer-subscribe" id="footer-subscribe" autocomplete="off">
+        <h2 class="footer-heading">Stay in the loop</h2>
+        <p>Leave an email on this device if you want a reminder to check the blog.</p>
+        <label class="subscribe-row">
+          <span class="visually-hidden">Email</span>
+          <input type="email" name="subscribeEmail" required placeholder="Enter your email" autocomplete="off">
+          <button class="btn" type="submit">Subscribe</button>
+        </label>
+        <p id="subscribe-note" class="subscribe-note" hidden></p>
+      </form>
+    </div>
+    <div class="footer-bottom">
+      <div class="socials">
+        <a href="blog.html" aria-label="Blog"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 5h16v2H4zm0 6h10v2H4zm0 6h16v2H4z"/></svg></a>
+        <a href="index.html#about" aria-label="About NyumbaLink"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 3 3 10h2v9h6v-6h2v6h6v-9h2L12 3z"/></svg></a>
+        <a href="account.html" aria-label="Account"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4 0-7 2-7 4v2h14v-2c0-2-3-4-7-4z"/></svg></a>
+        <a href="blog.html" aria-label="Community posts"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></a>
+      </div>
+      <p class="footer-copy">&copy; 2026 NyumbaLink. All rights reserved.</p>
+    </div>
+  </footer>
+ 
+    <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script type="module" src="js/list-property.js"></script>
+</body>
+</html>
