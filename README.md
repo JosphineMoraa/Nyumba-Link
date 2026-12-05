@@ -76,10 +76,10 @@ The primary navigation is Home, Categories, List property and Blog. Property det
 | Home, navigation, about, footer, shared styles | `index.html`, `css/styles.css` | Moraa |
 | Categories, search, filters and sorting | `categories.html` | Carlos |
 | List a vacant house, photos, cards, availability | `list-property.html` | Stacy |
-| Blog, posts, comments and replies | `blog.html` | Belinda |
+| Blog, posts, comments and replies | `blog.html` | Register, sign in, profiles and shared data | `account.html`, `js/store.js` | Belinda |
 | Property details and authorised contact | `property.html` | Antony |
 | Reviews, ratings, neighbourhood notes and reporting | `property.html` | Stephen |
-| Register, sign in, profiles and shared data | `account.html`, `js/store.js` | Kevin |
+| Register, sign in, profiles and shared data | `account.html`, `js/store.js` 
 | API, database, authentication | `backend/` | Team |
 
 Each allocated task is marked with a single-line comment naming the person.
