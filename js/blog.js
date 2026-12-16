@@ -119,6 +119,24 @@
     }
   }
 
+  let source = "api";
+
+  function localPosts() {
+    return typeof Nyumba.posts === "function" ? Nyumba.posts() : [];
+  }
+
+  function showLocalFeed(note) {
+    source = "local";
+    const posts = localPosts();
+    render(posts);
+
+    if (posts.length) {
+      Nyumba.showBanner(message, "note", note);
+    } else {
+      showError("Could not connect to the community blog.");
+    }
+  }
+
   async function loadPosts() {
     if (!feed) return;
 
@@ -127,21 +145,15 @@
     try {
       const result = await NyumbaApi.posts({ limit: 50 });
 
-      if (!result.ok) {
-        showError(result.error);
-        feed.innerHTML =
-          '<div class="empty-state"><h2>Unable to load posts</h2>' +
-          '<p>Please refresh the page and try again.</p></div>';
+      if (!result || result.ok === false) {
+        showLocalFeed("Showing community posts saved in this browser. The blog server did not respond.");
         return;
       }
 
-      const posts = getArray(result, "posts");
-      render(posts);
+      source = "api";
+      render(getArray(result, "posts"));
     } catch (error) {
-      showError("Could not connect to the community blog.");
-      feed.innerHTML =
-        '<div class="empty-state"><h2>Unable to load posts</h2>' +
-        '<p>Please check your connection and try again.</p></div>';
+      showLocalFeed("Showing community posts saved in this browser. The blog server did not respond.");
     }
   }
 
@@ -151,30 +163,49 @@
 
       if (!form.reportValidity()) return;
 
-      if (!NyumbaApi.isSignedIn()) {
-        showError("Please sign in before creating a post.");
+      const user = Nyumba.currentUser();
+
+      if (!user) {
+        showError("Sign in before creating a post.");
         return;
       }
 
       const submit = form.querySelector("[type='submit']");
       if (submit) submit.disabled = true;
 
-      try {
-        const result = await NyumbaApi.addPost({
-          type: Nyumba.field(form, "type").value,
-          title: Nyumba.field(form, "title").value.trim(),
-          body: Nyumba.field(form, "body").value.trim()
-        });
+      const fields = {
+        type: Nyumba.field(form, "type").value,
+        title: Nyumba.field(form, "title").value.trim(),
+        body: Nyumba.field(form, "body").value.trim()
+      };
 
-        if (!result.ok) {
-          showError(result.error);
+      try {
+        if (source === "api" && NyumbaApi.isSignedIn()) {
+          const result = await NyumbaApi.addPost(fields);
+
+          if (!result || result.ok === false) {
+            if (result && result.status && result.status !== 404) {
+              showError(result.error);
+              return;
+            }
+          } else {
+            form.reset();
+            showSuccess("Your post is on the blog.");
+            await loadPosts();
+            return;
+          }
+        }
+
+        const saved = Nyumba.addPost(fields, user);
+
+        if (!saved.ok) {
+          showError(saved.error);
           return;
         }
 
         form.reset();
-        showSuccess("Your post is on the blog.");
-
-        await loadPosts();
+        showSuccess("Your post is saved on this device.");
+        showLocalFeed("Showing community posts saved in this browser.");
       } catch (error) {
         showError("Could not publish your post. Please try again.");
       } finally {
@@ -217,8 +248,10 @@
 
       if (!active.reportValidity()) return;
 
-      if (!NyumbaApi.isSignedIn()) {
-        showError("Please sign in before commenting or replying.");
+      const user = Nyumba.currentUser();
+
+      if (!user) {
+        showError("Sign in before commenting or replying.");
         return;
       }
 
@@ -228,33 +261,45 @@
       const body = active.querySelector("textarea").value.trim();
 
       try {
-        let result;
+        if (source === "api" && NyumbaApi.isSignedIn()) {
+          let result;
 
-        if (commentForm) {
-          const postId = commentForm.getAttribute("data-comment");
+          if (commentForm) {
+            result = await NyumbaApi.addComment(commentForm.getAttribute("data-comment"), body);
+          } else {
+            result = await NyumbaApi.addReply(
+              replyForm.getAttribute("data-post"),
+              replyForm.getAttribute("data-reply"),
+              body
+            );
+          }
 
-          result = await NyumbaApi.addComment(postId, body);
-        } else {
-          const postId = replyForm.getAttribute("data-post");
-          const commentId = replyForm.getAttribute("data-reply");
+          if (!result || result.ok === false) {
+            showError((result && result.error) || "Your response could not be submitted. Try again.");
+            return;
+          }
 
-          result = await NyumbaApi.addReply(
-            postId,
-            commentId,
-            body
-          );
-        }
-
-        if (!result.ok) {
-          showError(result.error);
+          showSuccess(commentForm ? "Comment added." : "Reply added.");
+          await loadPosts();
           return;
         }
 
-        showSuccess(
-          commentForm ? "Comment added." : "Reply added."
-        );
+        const saved = commentForm
+          ? Nyumba.addComment(commentForm.getAttribute("data-comment"), body, user)
+          : Nyumba.addReply(
+            replyForm.getAttribute("data-post"),
+            replyForm.getAttribute("data-reply"),
+            body,
+            user
+          );
 
-        await loadPosts();
+        if (!saved.ok) {
+          showError(saved.error);
+          return;
+        }
+
+        showSuccess(commentForm ? "Comment added on this device." : "Reply added on this device.");
+        showLocalFeed("Showing community posts saved in this browser.");
       } catch (error) {
         showError("Your response could not be submitted. Try again.");
       } finally {

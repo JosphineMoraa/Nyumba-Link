@@ -16,6 +16,9 @@
 
   let listing = null;
   let reviews = [];
+  let tourStops = [];
+  let tourIndex = 0;
+  let existingBooking = null;
 
   function getId(value) {
     if (!value) return "";
@@ -228,24 +231,163 @@
     }
   }
 
+  function todayISO() {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    return now.getFullYear() + "-" + month + "-" + day;
+  }
+
+  function showDay(value) {
+    const text = String(value || "");
+    if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return Nyumba.formatDate(text + "T12:00:00") || text;
+    return Nyumba.formatDate(text) || text;
+  }
+
+  function showStop(index) {
+    if (!tourStops.length) return;
+
+    tourIndex = (index + tourStops.length) % tourStops.length;
+    const stop = tourStops[tourIndex];
+    const mainImage = document.getElementById("gallery-main");
+    const caption = document.getElementById("tour-caption");
+
+    if (mainImage) {
+      mainImage.src = stop.src;
+      mainImage.alt = stop.alt;
+    }
+
+    if (caption) {
+      caption.textContent = (tourIndex + 1) + " of " + tourStops.length + " · " + stop.label;
+    }
+
+    article.querySelectorAll("[data-thumb]").forEach(function (button) {
+      const current = Number(button.getAttribute("data-thumb")) === tourIndex;
+
+      if (current) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    });
+  }
+
+  function bookHtml() {
+    const user = Nyumba.currentUser();
+    const available = String(listing.status || "").toLowerCase() === "available";
+
+    if (!available) {
+      return "<div class=\"panel book-panel\" id=\"book-panel\"><h2>Book this unit</h2><p>This unit is already taken.</p></div>";
+    }
+
+    const ownerId = getId(listing.ownerId || listing.owner);
+
+    if (user && ownerId && ownerId === getId(user)) {
+      return "<div class=\"panel book-panel\" id=\"book-panel\"><h2>Book this unit</h2><p>You listed this unit, so booking is for other people.</p></div>";
+    }
+
+    if (existingBooking) {
+      return "<div class=\"panel book-panel\" id=\"book-panel\"><h2>Book this unit</h2><p>You asked to book this unit for " +
+        Nyumba.esc(showDay(existingBooking.moveIn)) + ".</p>" +
+        (existingBooking.note ? "<p>" + Nyumba.escText(existingBooking.note) + "</p>" : "") +
+        "<p>The request is saved for your signed-in account.</p></div>";
+    }
+
+    if (!user) {
+      const next = "property.html?id=" + encodeURIComponent(listing.id) + "&book=1";
+      return "<div class=\"panel book-panel\" id=\"book-panel\"><h2>Book this unit</h2>" +
+        "<p>You can look through this vacant unit without an account. Sign in when you want to book it.</p>" +
+        "<a class=\"btn\" href=\"account.html?next=" + encodeURIComponent(next) + "\">Sign in to book</a></div>";
+    }
+
+    return "<div class=\"panel book-panel\" id=\"book-panel\"><h2>Book this unit</h2>" +
+      "<p>Tell the landlord when you would like to move in.</p>" +
+      "<form id=\"book-form\">" +
+      "<label class=\"field\">Move-in date<input type=\"date\" name=\"moveIn\" required min=\"" + todayISO() + "\"></label>" +
+      "<label class=\"field\">Note for the landlord<textarea name=\"note\" maxlength=\"400\" rows=\"3\" placeholder=\"How many people, and any question about water or the gate\"></textarea></label>" +
+      "<button class=\"btn\" type=\"submit\">Book this unit</button></form>" +
+      "<p id=\"book-message\" class=\"banner\" hidden role=\"status\"></p></div>";
+  }
+
+  async function submitBooking(form) {
+    const messageNode = document.getElementById("book-message");
+    const user = Nyumba.currentUser();
+
+    if (!user) {
+      Nyumba.showBanner(messageNode, "bad", "Sign in to book this unit.");
+      return;
+    }
+
+    if (getId(listing.ownerId || listing.owner) === getId(user)) {
+      Nyumba.showBanner(messageNode, "bad", "You listed this unit, so you cannot book it.");
+      return;
+    }
+
+    if (!form.reportValidity()) return;
+
+    const moveIn = String(new FormData(form).get("moveIn") || "");
+    const note = String(new FormData(form).get("note") || "").trim();
+    const submit = form.querySelector("[type='submit']");
+    if (submit) submit.disabled = true;
+
+    try {
+      if (NyumbaApi.isSignedIn()) {
+        const result = await NyumbaApi.bookListing(listing.id, { moveIn: moveIn, note: note });
+
+        if (result && result.ok && result.booking) {
+          existingBooking = result.booking;
+          renderProperty();
+          return;
+        }
+
+        if (result && (result.status === 400 || result.status === 401 || result.status === 403 || result.status === 409)) {
+          throw new Error(result.error || "Could not book this unit.");
+        }
+      }
+
+      const saved = Nyumba.saveBooking({
+        listingId: listing.id,
+        listingTitle: listing.title,
+        userId: getId(user),
+        name: user.name,
+        moveIn: moveIn,
+        note: note
+      });
+
+      if (!saved.ok) throw new Error(saved.error);
+
+      existingBooking = saved.booking;
+      renderProperty();
+    } catch (error) {
+      if (submit) submit.disabled = false;
+      Nyumba.showBanner(messageNode, "bad", error.message);
+    }
+  }
+
   function renderProperty() {
     const owner = Nyumba.ownerOf(listing);
-    const images = (listing.images || []).map(Nyumba.safeImage).filter(Boolean);
     const place = [listing.neighbourhood, listing.location].filter(function (part) {
       return String(part || "").trim();
     }).join(" · ");
     const description = String(listing.description || "").trim();
+    tourStops = Nyumba.unitTour(listing);
+    tourIndex = 0;
 
-    const gallery = images.length
-      ? "<div class=\"gallery\"><img id=\"gallery-main\" src=\"" + Nyumba.esc(images[0]) + "\" alt=\"" + Nyumba.esc(listing.title) + "\">" +
-        (images.length > 1
-          ? "<div class=\"thumbs\">" + images.map(function (src, index) {
-              return "<button type=\"button\" data-thumb=\"" + index + "\" aria-label=\"Show photo " + (index + 1) + "\"><img src=\"" + Nyumba.esc(src) + "\" alt=\"\"></button>";
+    const gallery = tourStops.length
+      ? (String(listing.status || "").toLowerCase() === "available"
+          ? "<p class=\"tour-kicker\">Walk through this vacant unit</p>"
+          : "") +
+        "<h2>" + (String(listing.status || "").toLowerCase() === "available" ? "Unit tour" : "Photos") + "</h2>" +
+        "<div class=\"gallery unit-tour\"><img id=\"gallery-main\" src=\"" + Nyumba.esc(tourStops[0].src) + "\" alt=\"" + Nyumba.esc(tourStops[0].alt) + "\">" +
+        "<p id=\"tour-caption\" class=\"tour-caption\">1 of " + tourStops.length + " · " + Nyumba.esc(tourStops[0].label) + "</p>" +
+        (tourStops.length > 1
+          ? "<div class=\"tour-nav\"><button class=\"btn secondary\" type=\"button\" data-tour=\"prev\">Previous</button><button class=\"btn secondary\" type=\"button\" data-tour=\"next\">Next</button></div>" +
+            "<div class=\"thumbs\">" + tourStops.map(function (stop, index) {
+              return "<button type=\"button\" data-thumb=\"" + index + "\" aria-label=\"" + Nyumba.esc(stop.label) + "\"" +
+                (index === 0 ? " aria-current=\"true\"" : "") +
+                "><img src=\"" + Nyumba.esc(stop.src) + "\" alt=\"\"><span>" + Nyumba.esc(stop.label) + "</span></button>";
             }).join("") + "</div>"
           : "") + "</div>"
-      : "<div class=\"media-fallback large\">" + Nyumba.esc(listing.category || "Property") + "</div>";
+      : "<h2>Photos</h2><div class=\"media-fallback large\">" + Nyumba.esc(listing.category || "Property") + "</div>";
 
-    const photos = "<h2>Photos</h2>" + gallery;
+    const photos = gallery;
 
     const descriptionHtml = "<h2>Description</h2><p>" +
       (description
@@ -295,19 +437,76 @@
       Nyumba.esc(listing.status) + "</span></p>" +
       descriptionHtml + rooms + amenityBlock +
       "</div><aside class=\"detail-aside\"><div class=\"panel\">" +
-      contact + "</div></aside></div>";
+      contact + "</div>" + bookHtml() + "</aside></div>";
 
-    const mainImage = document.getElementById("gallery-main");
+    if (!article.dataset.bound) {
+      article.dataset.bound = "true";
 
-    article.addEventListener("click", function (event) {
-      const button = event.target.closest("[data-thumb]");
-      if (!button || !mainImage) return;
+      article.addEventListener("click", function (event) {
+        const thumb = event.target.closest("[data-thumb]");
 
-      const thumb = button.querySelector("img");
-      if (thumb) mainImage.src = thumb.src;
-    });
+        if (thumb) {
+          showStop(Number(thumb.getAttribute("data-thumb")));
+          return;
+        }
+
+        const step = event.target.closest("[data-tour]");
+        if (!step) return;
+
+        showStop(tourIndex + (step.getAttribute("data-tour") === "next" ? 1 : -1));
+      });
+
+      article.addEventListener("submit", function (event) {
+        const bookingForm = event.target.closest("#book-form");
+        if (!bookingForm) return;
+
+        event.preventDefault();
+        submitBooking(bookingForm);
+      });
+    }
 
     Nyumba.guardImages(article);
+
+    if (new URLSearchParams(window.location.search).get("book") === "1") {
+      const panel = document.getElementById("book-panel");
+      if (panel) panel.scrollIntoView();
+      const date = document.querySelector("#book-form [name=moveIn]");
+      if (date) date.focus();
+    }
+  }
+
+  async function findBooking(id) {
+    const user = Nyumba.currentUser();
+    if (!user) return null;
+
+    const local = Nyumba.bookingFor(id, getId(user));
+
+    if (!NyumbaApi.isSignedIn()) return local;
+
+    try {
+      const result = await NyumbaApi.myBooking(id);
+      if (result && result.ok && result.booking) return result.booking;
+    } catch (error) {
+      /* Keep the booking saved in this browser. */
+    }
+
+    return local;
+  }
+
+  function localReviews(id) {
+    return (typeof Nyumba.reviews === "function" ? Nyumba.reviews() : []).filter(function (review) {
+      return review.listingId === id;
+    });
+  }
+
+  function showMissing(text) {
+    article.innerHTML =
+      '<div class="empty-state"><h1>Unable to load this home</h1>' +
+      "<p>" + Nyumba.esc(text) + "</p>" +
+      '<a class="btn" href="categories.html">Browse categories</a></div>';
+
+    if (section) section.hidden = true;
+    if (feedbackSection) feedbackSection.hidden = true;
   }
 
   async function loadProperty() {
@@ -318,50 +517,55 @@
       return;
     }
 
+    let loadedFromApi = false;
+
     try {
       const result = await NyumbaApi.listing(listingId);
 
-      if (result.ok === false) {
-        throw new Error(result.error || "Could not load this property.");
+      if (result && result.ok !== false) {
+        const unwrapped = unwrapListing(result);
+
+        if (unwrapped && (unwrapped._id || unwrapped.id)) {
+          listing = unwrapped;
+          loadedFromApi = true;
+        }
       }
-
-      listing = unwrapListing(result);
-
-      if (!listing || !(listing._id || listing.id)) {
-        throw new Error("Property not found.");
-      }
-
-      listing.id = getId(listing._id || listing.id);
-
-      const reviewResult = await NyumbaApi.reviews(listing.id);
-
-      if (reviewResult.ok === false) {
-        throw new Error(reviewResult.error || "Could not load reviews.");
-      }
-
-      reviews = normaliseReviews(reviewResult);
-
-      document.title = listing.title + " | NyumbaLink";
-
-      renderProperty();
-      renderSummary();
-      renderReviews();
-      renderGate();
-
-      if (section) section.hidden = false;
-      if (feedbackSection) feedbackSection.hidden = false;
-
     } catch (error) {
       console.error("Property loading error:", error);
-
-      article.innerHTML =
-        '<div class="empty-state"><h1>Unable to load this home</h1>' +
-        "<p>" + Nyumba.esc(error.message) + "</p>" +
-        '<a class="btn" href="categories.html">Browse categories</a></div>';
-
-      if (section) section.hidden = true;
-      if (feedbackSection) feedbackSection.hidden = true;
     }
+
+    if (!loadedFromApi) {
+      listing = Nyumba.listingById(listingId);
+    }
+
+    if (!listing || !(listing._id || listing.id)) {
+      showMissing("That home is not on NyumbaLink.");
+      return;
+    }
+
+    listing.id = getId(listing._id || listing.id);
+
+    if (loadedFromApi) {
+      try {
+        const reviewResult = await NyumbaApi.reviews(listing.id);
+        reviews = reviewResult && reviewResult.ok !== false ? normaliseReviews(reviewResult) : [];
+      } catch (error) {
+        reviews = [];
+      }
+    } else {
+      reviews = localReviews(listing.id);
+    }
+
+    existingBooking = await findBooking(listing.id);
+    document.title = listing.title + " | NyumbaLink";
+
+    renderProperty();
+    renderSummary();
+    renderReviews();
+    renderGate();
+
+    if (section) section.hidden = false;
+    if (feedbackSection) feedbackSection.hidden = false;
   }
 
   if (form) {

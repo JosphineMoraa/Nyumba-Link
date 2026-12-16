@@ -5,43 +5,40 @@
     const grid = document.getElementById("featured-grid");
     const homePosts = document.getElementById("home-posts");
 
+    function getArray(result, keys) {
+      if (Array.isArray(result)) return result;
+
+      for (const key of keys) {
+        if (result && Array.isArray(result[key])) return result[key];
+        if (result && result.data && Array.isArray(result.data[key])) {
+          return result.data[key];
+        }
+      }
+
+      if (result && Array.isArray(result.data)) return result.data;
+      return [];
+    }
+
+    async function fromApi(request, keys) {
+      try {
+        const result = await request;
+        if (!result || result.ok === false) return null;
+        return getArray(result, keys);
+      } catch (error) {
+        return null;
+      }
+    }
+
     try {
-      // Fetch data from the deployed backend
-      const [listingResult, postResult, statsResult] = await Promise.all([
-        NyumbaApi.listings({ limit: 100 }),
-        NyumbaApi.posts({ limit: 100 }),
-        NyumbaApi.stats()
+      const [apiListings, apiPosts, statsResult] = await Promise.all([
+        fromApi(NyumbaApi.listings({ limit: 100 }), ["listings", "properties"]),
+        fromApi(NyumbaApi.posts({ limit: 100 }), ["posts"]),
+        NyumbaApi.stats().catch(function () { return null; })
       ]);
 
-      // Handle unsuccessful API responses
-      if (!listingResult.ok || !postResult.ok || !statsResult.ok) {
-        throw new Error(
-          listingResult.error ||
-          postResult.error ||
-          statsResult.error ||
-          "Could not load homepage data."
-        );
-      }
-
-      // Support API responses returned as arrays or wrapped objects
-      function getArray(result, keys) {
-        if (Array.isArray(result)) return result;
-
-        for (const key of keys) {
-          if (Array.isArray(result[key])) return result[key];
-          if (result.data && Array.isArray(result.data[key])) {
-            return result.data[key];
-          }
-        }
-
-        if (Array.isArray(result.data)) return result.data;
-        return [];
-      }
-
-      const listings = getArray(listingResult, ["listings", "properties"]);
-      const posts = getArray(postResult, ["posts"]);
-
-      const stats = statsResult.stats || statsResult.data || statsResult;
+      const listings = apiListings || Nyumba.listings();
+      const posts = apiPosts || Nyumba.posts();
+      const stats = (statsResult && statsResult.ok !== false && (statsResult.stats || statsResult.data)) || {};
 
       // Normalize MongoDB IDs for existing frontend helpers
       const normalizedListings = listings.map(function (item) {
@@ -88,7 +85,10 @@
 
       if (reviewCount) {
         reviewCount.textContent = String(
-          stats.totalReviews ?? stats.reviews ?? stats.reviewCount ?? 0
+          stats.totalReviews ??
+          stats.reviews ??
+          stats.reviewCount ??
+          (typeof Nyumba.reviews === "function" ? Nyumba.reviews().length : 0)
         );
       }
 
@@ -139,11 +139,10 @@
           ? latest.map(function (post) {
               const id = Nyumba.esc(post.id || "");
               const title = Nyumba.esc(post.title || "Untitled post");
-              const author = Nyumba.esc(
-                typeof post.author === "string"
-                  ? post.author
-                  : post.author?.name || "Nyumba-Link"
-              );
+              const authorName = typeof post.author === "string"
+                ? post.author
+                : (post.author && post.author.name) || "NyumbaLink";
+              const author = Nyumba.esc(authorName);
               const date = Nyumba.esc(
                 Nyumba.formatDate(post.createdAt)
               );

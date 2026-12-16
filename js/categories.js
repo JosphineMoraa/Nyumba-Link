@@ -35,41 +35,7 @@
       });
     }
 
-    try {
-      // Request filtered properties from the backend
-      const result = await NyumbaApi.listings({
-        q: criteria.q,
-        type: criteria.type,
-        area: criteria.area,
-        min: criteria.min,
-        max: criteria.max,
-        beds: criteria.beds,
-        amenity: criteria.amenities,
-        sort: criteria.sort
-      });
-
-      if (!result.ok) {
-        throw new Error(result.error || "Could not load properties.");
-      }
-
-      // Support different API response structures
-      let listings = [];
-
-      if (Array.isArray(result)) {
-        listings = result;
-      } else if (Array.isArray(result.listings)) {
-        listings = result.listings;
-      } else if (Array.isArray(result.properties)) {
-        listings = result.properties;
-      } else if (Array.isArray(result.data)) {
-        listings = result.data;
-      } else if (result.data && Array.isArray(result.data.listings)) {
-        listings = result.data.listings;
-      } else if (result.data && Array.isArray(result.data.properties)) {
-        listings = result.data.properties;
-      }
-
-      // Normalize MongoDB IDs for existing property-card functions
+    function showListings(listings) {
       listings = listings.map(function (item) {
         return {
           ...item,
@@ -94,23 +60,46 @@
       if (empty) {
         empty.hidden = listings.length !== 0;
       }
+    }
 
+    try {
+      // Request filtered properties from the backend
+      const result = await NyumbaApi.listings({
+        q: criteria.q,
+        type: criteria.type,
+        area: criteria.area,
+        min: criteria.min,
+        max: criteria.max,
+        beds: criteria.beds,
+        amenity: criteria.amenities,
+        sort: criteria.sort
+      });
+
+      if (!result || result.ok === false) {
+        throw new Error((result && result.error) || "Could not load properties.");
+      }
+
+      // Support different API response structures
+      let listings = [];
+
+      if (Array.isArray(result)) {
+        listings = result;
+      } else if (Array.isArray(result.listings)) {
+        listings = result.listings;
+      } else if (Array.isArray(result.properties)) {
+        listings = result.properties;
+      } else if (Array.isArray(result.data)) {
+        listings = result.data;
+      } else if (result.data && Array.isArray(result.data.listings)) {
+        listings = result.data.listings;
+      } else if (result.data && Array.isArray(result.data.properties)) {
+        listings = result.data.properties;
+      }
+
+      showListings(listings);
     } catch (error) {
       console.error("Categories loading error:", error);
-
-      if (count) {
-        count.textContent = "Unable to load properties.";
-      }
-
-      if (grid) {
-        grid.innerHTML = "";
-        grid.hidden = true;
-      }
-
-      if (empty) {
-        empty.hidden = false;
-        empty.textContent = "Could not load properties. Please try again later.";
-      }
+      showListings(Nyumba.filterListings(Nyumba.listings(), criteria));
     }
   }
 

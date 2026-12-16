@@ -83,6 +83,9 @@ const api = {
   setStatus: (id, status) => request("PATCH", "/listings/" + encodeURIComponent(id) + "/status", { status }),
   deleteListing: (id) => request("DELETE", "/listings/" + encodeURIComponent(id)),
   myListings: () => request("GET", "/users/me/listings"),
+  bookListing: (id, fields) => request("POST", "/listings/" + encodeURIComponent(id) + "/bookings", fields),
+  myBooking: (id) => request("GET", "/listings/" + encodeURIComponent(id) + "/bookings/mine"),
+  myBookings: () => request("GET", "/users/me/bookings"),
 
   // --- reviews ---
   reviews: (listingId) => request("GET", "/listings/" + encodeURIComponent(listingId) + "/reviews"),

@@ -1,4 +1,3 @@
-'EOF'
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import vm from "node:vm";
@@ -36,4 +35,3 @@ describe("Nyumba.filterListings", () => {
     expect(N.filterListings(sample, { sort: "newest" })[0].title).toBe("Big flat");
   });
 });
-EOF
