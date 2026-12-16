@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { requireAuth } from "../middleware/auth.js";
 import { validateId } from "../middleware/validateId.js";
+import { Booking } from "../models/Booking.js";
 import { Listing } from "../models/Listing.js";
 import { Post } from "../models/Post.js";
 import { Review } from "../models/Review.js";
@@ -41,6 +42,23 @@ router.get(
   asyncHandler(async (req, res) => {
     const reviews = await Review.find({ userId: req.user._id }).sort({ createdAt: -1 });
     res.json({ ok: true, reviews });
+  })
+);
+
+router.get(
+  "/me/bookings",
+  requireAuth,
+  asyncHandler(async (req, res) => {
+    const bookings = await Booking.find({ userId: req.user._id }).sort({ createdAt: -1 });
+    const listings = await Listing.find({ _id: { $in: bookings.map((row) => row.listingId) } });
+    const titles = new Map(listings.map((listing) => [String(listing._id), listing.title]));
+    res.json({
+      ok: true,
+      bookings: bookings.map((booking) => ({
+        ...booking.toJSON(),
+        listingTitle: titles.get(String(booking.listingId)) || "Unit"
+      }))
+    });
   })
 );
 

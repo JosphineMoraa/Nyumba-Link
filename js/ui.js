@@ -204,23 +204,28 @@ Nyumba.guardPage = function () {
   const page = Nyumba.pageName();
   const user = Nyumba.currentUser();
   const key = Nyumba.roleKey(user);
+  const openToEveryone = {
+    "index.html": true,
+    "categories.html": true,
+    "property.html": true,
+    "blog.html": true,
+    "account.html": true
+  };
 
-  if (key === "guest" && page !== "account.html") {
+  // Listing a house still needs a landlord account. Everyone else goes back to the units.
+  if (page === "list-property.html" && key !== "landlord") {
+    location.replace(key === "guest" ? "categories.html" : Nyumba.destination(user));
+    return false;
+  }
+
+  // Window shoppers can browse homes and the blog.
+  if (!user && !openToEveryone[page]) {
     location.replace("account.html");
     return false;
   }
 
   if (key === "landlord" && page === "categories.html") {
     location.replace("list-property.html");
-    return false;
-  }
-
-  if (
-    key !== "landlord" &&
-    key !== "guest" &&
-    page === "list-property.html"
-  ) {
-    location.replace(Nyumba.destination(user));
     return false;
   }
 
@@ -256,10 +261,7 @@ Nyumba.mountChrome = function () {
   document.querySelectorAll("[data-nav]").forEach(function (item) {
     const kind = item.getAttribute("data-nav");
 
-    const show =
-      kind === "categories"
-        ? key === "hunter" || key === "member"
-        : key === "landlord";
+    const show = kind === "categories" ? key !== "landlord" : key === "landlord";
 
     item.hidden = !show;
   });
@@ -267,8 +269,8 @@ Nyumba.mountChrome = function () {
   const nav = document.querySelector(".site-nav");
   const burger = document.querySelector(".nav-burger");
 
-  if (nav) nav.hidden = key === "guest";
-  if (burger) burger.hidden = key === "guest";
+  if (nav) nav.hidden = false;
+  if (burger) burger.hidden = false;
 
   const toggle = document.querySelector(".nav-toggle");
 
@@ -319,6 +321,164 @@ Nyumba.mountSubscribe = function () {
         "Saved on this device. Email subscriptions are not connected yet.";
     }
   });
+};
+
+Nyumba.photoUrl = function (id) {
+  return "https://images.unsplash.com/" + id + "?auto=format&fit=crop&w=1200&q=70";
+};
+
+Nyumba.unitTour = function (listing) {
+  const title = listing.title || "Unit";
+  const own = (Array.isArray(listing.images) ? listing.images : [])
+    .map(Nyumba.safeImage)
+    .filter(Boolean);
+  const vacant = String(listing.status || "Available").toLowerCase() === "available";
+
+  if (!vacant) {
+    return own.map(function (src, index) {
+      return {
+        src: src,
+        label: "Photo " + (index + 1),
+        alt: title + " photo " + (index + 1)
+      };
+    });
+  }
+
+  const rooms = [
+    {
+      label: "Approach",
+      pool: [
+        "photo-1545324418-cc1a3fa10c00",
+        "photo-1460317442991-0ec209397118",
+        "photo-1600596542815-ffad4c1539a9",
+        "photo-1564013799919-ab600027ffc6"
+      ]
+    },
+    {
+      label: "Living area",
+      pool: [
+        "photo-1600585154340-be6161a56a0c",
+        "photo-1493809842364-78817add7ffb",
+        "photo-1560448204-e02f11c3d0e2",
+        "photo-1502672260266-1c1ef2d93688"
+      ]
+    },
+    {
+      label: "Sleeping area",
+      pool: [
+        "photo-1522708323590-d24dbb6b0267",
+        "photo-1536376072261-38c75010e6c9",
+        "photo-1616594039964-ae9021a400a0",
+        "photo-1505693416388-ac5ce068fe85"
+      ]
+    },
+    {
+      label: "Kitchen",
+      pool: [
+        "photo-1556911220-bff31c812dba",
+        "photo-1556909114-f6e7ad7d3136",
+        "photo-1600489000022-c2086d79f9d4",
+        "photo-1556912173-3bb406ef7e77"
+      ]
+    },
+    {
+      label: "Bathroom",
+      pool: [
+        "photo-1584622650111-993a426fbf0a",
+        "photo-1552321554-5fefe8c9ef14",
+        "photo-1620626011761-996317b8d101",
+        "photo-1600566753086-00f18fb6b3ea"
+      ]
+    },
+    {
+      label: "Balcony or compound",
+      pool: [
+        "photo-1600585154526-990dced4db0d",
+        "photo-1600607687939-ce8a6c25118c",
+        "photo-1600047509807-ba8f99d2cdbc",
+        "photo-1600210492486-724fe5c67fb0"
+      ]
+    }
+  ];
+
+  const key = String(listing.id || listing._id || title);
+  let seed = 0;
+
+  for (let index = 0; index < key.length; index += 1) {
+    seed = (seed * 33 + key.charCodeAt(index)) >>> 0;
+  }
+
+  return rooms.map(function (room, index) {
+    const src = own[index] || Nyumba.photoUrl(room.pool[(seed + index) % room.pool.length]);
+
+    return {
+      src: src,
+      label: room.label,
+      alt: title + ", " + room.label
+    };
+  });
+};
+
+Nyumba.readBookings = function () {
+  try {
+    const rows = JSON.parse(localStorage.getItem("nyumbalink-bookings") || "[]");
+    return Array.isArray(rows) ? rows : [];
+  } catch (error) {
+    return [];
+  }
+};
+
+Nyumba.bookingFor = function (listingId, userId) {
+  return Nyumba.readBookings().find(function (row) {
+    return row.listingId === listingId && row.userId === userId;
+  }) || null;
+};
+
+Nyumba.bookingsFor = function (userId) {
+  return Nyumba.readBookings().filter(function (row) {
+    return row.userId === userId;
+  });
+};
+
+Nyumba.saveBooking = function (fields) {
+  const listingId = String(fields.listingId || "");
+  const userId = String(fields.userId || "");
+  const moveIn = String(fields.moveIn || "");
+  const note = String(fields.note || "").trim();
+
+  if (!listingId || !userId) return { ok: false, error: "Sign in to book this unit." };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(moveIn)) return { ok: false, error: "Choose a move-in date." };
+  if (note.length > 400) return { ok: false, error: "Keep the note under 400 characters." };
+
+  const rows = Nyumba.readBookings();
+
+  if (rows.some(function (row) {
+    return row.listingId === listingId && row.userId === userId;
+  })) {
+    return { ok: false, error: "You have already asked to book this unit." };
+  }
+
+  const booking = {
+    id: "book-" + Date.now().toString(36),
+    listingId: listingId,
+    listingTitle: String(fields.listingTitle || "Unit"),
+    userId: userId,
+    name: String(fields.name || ""),
+    moveIn: moveIn,
+    note: note,
+    status: "Requested",
+    createdAt: new Date().toISOString()
+  };
+
+  rows.unshift(booking);
+
+  try {
+    localStorage.setItem("nyumbalink-bookings", JSON.stringify(rows));
+  } catch (error) {
+    return { ok: false, error: "This browser could not save the booking." };
+  }
+
+  return { ok: true, booking: booking };
 };
 
 if (Nyumba.guardPage()) {

@@ -56,7 +56,10 @@ describe("authentication guard", () => {
     ["post", "/api/listings"],
     ["post", "/api/posts"],
     ["post", "/api/reviews/507f1f77bcf86cd799439011/report"],
-    ["get", "/api/users/me/listings"]
+    ["get", "/api/users/me/listings"],
+    ["get", "/api/users/me/bookings"],
+    ["post", "/api/listings/507f1f77bcf86cd799439011/bookings"],
+    ["get", "/api/listings/507f1f77bcf86cd799439011/bookings/mine"]
   ];
 
   it.each(protectedRoutes)("%s %s needs a token", async (method, url) => {

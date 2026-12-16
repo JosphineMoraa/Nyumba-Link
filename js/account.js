@@ -12,7 +12,7 @@
   const roleHelp = document.getElementById("role-help");
 
   const roleCopy = {
-    "House hunter": "House hunters browse categories, open a home and leave a review.",
+    "House hunter": "House hunters browse vacant units, book a home and leave a review.",
     "Landlord / agent": "Landlords and agents post vacant houses and update availability.",
     "Community member": "Community members ask questions, share neighbourhood notes and reply on the blog."
   };
@@ -141,7 +141,7 @@
 
       if (lede) {
         lede.textContent =
-          "Sign in first. A house hunter goes to categories. A landlord or agent goes to list a property. A community member goes to the blog.";
+          "You can browse vacant units without an account. Sign in to book a unit, leave a review, post a home, or write on the blog.";
       }
 
       return;
@@ -186,6 +186,53 @@
 
     renderListings(listings);
     renderReviews(reviews);
+
+    let bookings = Nyumba.bookingsFor(getId(user));
+    const bookingResult = await NyumbaApi.myBookings();
+
+    if (bookingResult && bookingResult.ok && Array.isArray(bookingResult.bookings) && bookingResult.bookings.length) {
+      bookings = bookingResult.bookings;
+    }
+
+    renderBookings(bookings);
+  }
+
+  function renderBookings(rows) {
+    const container = document.getElementById("my-bookings");
+    if (!container) return;
+
+    if (!rows.length) {
+      container.innerHTML = "<p>You have not asked to book a unit yet.</p>";
+      return;
+    }
+
+    container.innerHTML = rows.map(function (booking) {
+      const listingId = getId(booking.listingId);
+      const title = booking.listingTitle || "View unit";
+
+      return '<article class="activity-card panel"><div><a href="property.html?id=' +
+        encodeURIComponent(listingId) + '">' +
+        Nyumba.esc(title) +
+        '</a><p class="card-meta">Requested · move-in ' +
+        Nyumba.esc(booking.moveIn || "") +
+        "</p></div></article>";
+    }).join("");
+  }
+
+  function afterSignIn(user) {
+    const next = new URLSearchParams(window.location.search).get("next") || "";
+
+    if (/^[a-z0-9-]+\.html(\?[a-zA-Z0-9._~%=&+-]*)?$/.test(next)) {
+      if (next.indexOf("list-property.html") === 0 && Nyumba.roleKey(user) !== "landlord") {
+        location.replace(Nyumba.destination(user));
+        return;
+      }
+
+      location.replace(next);
+      return;
+    }
+
+    location.replace(Nyumba.destination(user));
   }
 
   if (registerForm) {
@@ -223,7 +270,7 @@
 
         clearForm(registerForm);
 
-        location.replace(Nyumba.destination(result.user));
+        afterSignIn(result.user);
       } catch (error) {
         showError("Registration failed. Please try again.");
       } finally {
@@ -256,7 +303,7 @@
 
         clearForm(loginForm);
 
-        location.replace(Nyumba.destination(result.user));
+        afterSignIn(result.user);
       } catch (error) {
         showError("Sign in failed. Please try again.");
       } finally {
