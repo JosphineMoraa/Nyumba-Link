@@ -378,6 +378,21 @@ input::placeholder, textarea::placeholder { color: #5d7388; opacity: 1; }
 .listing-card:hover { transform: translateY(-3px); }
 .card-media { position: relative; aspect-ratio: 16 / 10; background: var(--sky); }
 .card-media img, .media-fallback { width: 100%; height: 100%; object-fit: cover; }
+.card-photos { display: grid; grid-template-columns: repeat(3, 1fr); }
+.card-photos figure { position: relative; height: 100%; margin: 0; min-width: 0; overflow: hidden; }
+.card-photos img { display: block; height: 100%; object-fit: cover; }
+.card-photos figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.15rem 0.3rem;
+  background: rgba(7, 24, 44, 0.72);
+  color: var(--white);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
 .media-fallback {
   display: grid;
   place-items: center;

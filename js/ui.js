@@ -92,17 +92,15 @@ Nyumba.listingCard = function (listing) {
       ? "status-ok"
       : "status-off";
 
-  const images = Array.isArray(listing.images) ? listing.images : [];
-  const source = Nyumba.safeImage(images[0]);
-
-  const media = source
-    ? '<img src="' + Nyumba.esc(source) + '" alt="' + Nyumba.esc(title) + '">'
-    : '<div class="media-fallback">' + Nyumba.esc(category) + "</div>";
+  const photos = Nyumba.unitPhotos(listing);
+  const media = photos.map(function (photo) {
+    return '<figure><img src="' + Nyumba.esc(photo.src) + '" alt="' + Nyumba.esc(photo.alt) + '"><figcaption>' + Nyumba.esc(photo.label) + "</figcaption></figure>";
+  }).join("");
 
   return (
     '<article class="listing-card">' +
       '<a href="property.html?id=' + encodeURIComponent(id) + '">' +
-        '<div class="card-media">' +
+        '<div class="card-media card-photos">' +
           media +
           '<span class="type-badge">' + Nyumba.esc(category) + "</span>" +
           '<span class="status ' + statusClass + '">' +
@@ -209,6 +207,7 @@ Nyumba.guardPage = function () {
     "categories.html": true,
     "property.html": true,
     "blog.html": true,
+    "about.html": true,
     "account.html": true
   };
 
@@ -327,80 +326,30 @@ Nyumba.photoUrl = function (id) {
   return "https://images.unsplash.com/" + id + "?auto=format&fit=crop&w=1200&q=70";
 };
 
-Nyumba.unitTour = function (listing) {
+Nyumba.unitPhotos = function (listing) {
   const title = listing.title || "Unit";
-  const own = (Array.isArray(listing.images) ? listing.images : [])
-    .map(Nyumba.safeImage)
-    .filter(Boolean);
-  const vacant = String(listing.status || "Available").toLowerCase() === "available";
-
-  if (!vacant) {
-    return own.map(function (src, index) {
-      return {
-        src: src,
-        label: "Photo " + (index + 1),
-        alt: title + " photo " + (index + 1)
-      };
-    });
-  }
-
-  const rooms = [
-    {
-      label: "Approach",
-      pool: [
-        "photo-1545324418-cc1a3fa10c00",
-        "photo-1460317442991-0ec209397118",
-        "photo-1600596542815-ffad4c1539a9",
-        "photo-1564013799919-ab600027ffc6"
-      ]
-    },
-    {
-      label: "Living area",
-      pool: [
-        "photo-1600585154340-be6161a56a0c",
-        "photo-1493809842364-78817add7ffb",
-        "photo-1560448204-e02f11c3d0e2",
-        "photo-1502672260266-1c1ef2d93688"
-      ]
-    },
-    {
-      label: "Sleeping area",
-      pool: [
-        "photo-1522708323590-d24dbb6b0267",
-        "photo-1536376072261-38c75010e6c9",
-        "photo-1616594039964-ae9021a400a0",
-        "photo-1505693416388-ac5ce068fe85"
-      ]
-    },
-    {
-      label: "Kitchen",
-      pool: [
-        "photo-1556911220-bff31c812dba",
-        "photo-1556909114-f6e7ad7d3136",
-        "photo-1600489000022-c2086d79f9d4",
-        "photo-1556912173-3bb406ef7e77"
-      ]
-    },
-    {
-      label: "Bathroom",
-      pool: [
-        "photo-1584622650111-993a426fbf0a",
-        "photo-1552321554-5fefe8c9ef14",
-        "photo-1620626011761-996317b8d101",
-        "photo-1600566753086-00f18fb6b3ea"
-      ]
-    },
-    {
-      label: "Balcony or compound",
-      pool: [
-        "photo-1600585154526-990dced4db0d",
-        "photo-1600607687939-ce8a6c25118c",
-        "photo-1600047509807-ba8f99d2cdbc",
-        "photo-1600210492486-724fe5c67fb0"
-      ]
-    }
+  const labels = ["Living area", "Sleeping area", "Outside"];
+  const pools = [
+    [
+      "photo-1600585154340-be6161a56a0c",
+      "photo-1493809842364-78817add7ffb",
+      "photo-1560448204-e02f11c3d0e2",
+      "photo-1502672260266-1c1ef2d93688",
+      "photo-1484154218962-a197022b5858"
+    ],
+    [
+      "photo-1522708323590-d24dbb6b0267",
+      "photo-1560185007-cde436f6a4d0",
+      "photo-1536376072261-38c75010e6c9"
+    ],
+    [
+      "photo-1564013799919-ab600027ffc6",
+      "photo-1545324418-cc1a3fa10c00",
+      "photo-1600596542815-ffad4c1539a9",
+      "photo-1460317442991-0ec209397118",
+      "photo-1613490493576-7fde63acd811"
+    ]
   ];
-
   const key = String(listing.id || listing._id || title);
   let seed = 0;
 
@@ -408,15 +357,100 @@ Nyumba.unitTour = function (listing) {
     seed = (seed * 33 + key.charCodeAt(index)) >>> 0;
   }
 
-  return rooms.map(function (room, index) {
-    const src = own[index] || Nyumba.photoUrl(room.pool[(seed + index) % room.pool.length]);
+  const own = (Array.isArray(listing.images) ? listing.images : [])
+    .map(Nyumba.safeImage)
+    .filter(Boolean);
+  const used = {};
+
+  return labels.map(function (label, index) {
+    let src = own[index];
+
+    if (!src || used[src]) {
+      const pool = pools[index];
+
+      for (let step = 0; step < pool.length; step += 1) {
+        const candidate = Nyumba.photoUrl(pool[(seed + index + step) % pool.length]);
+
+        if (!used[candidate]) {
+          src = candidate;
+          break;
+        }
+      }
+    }
+
+    used[src] = true;
 
     return {
       src: src,
-      label: room.label,
-      alt: title + ", " + room.label
+      label: label,
+      alt: title + ", " + label
     };
   });
+};
+
+Nyumba.unitTour = Nyumba.unitPhotos;
+
+Nyumba.rememberedPosts = function () {
+  try {
+    const rows = JSON.parse(localStorage.getItem("nyumbalink-user-posts") || "[]");
+    return Array.isArray(rows) ? rows : [];
+  } catch (error) {
+    return [];
+  }
+};
+
+Nyumba.rememberPost = function (post) {
+  if (!post) return;
+
+  const id = String(post.id || post._id || "");
+  const rows = Nyumba.rememberedPosts().filter(function (item) {
+    return String(item.id || item._id || "") !== id;
+  });
+
+  rows.unshift(post);
+
+  try {
+    localStorage.setItem("nyumbalink-user-posts", JSON.stringify(rows.slice(0, 40)));
+  } catch (error) {
+    /* The feed can still show the post during this visit. */
+  }
+};
+
+Nyumba.visiblePosts = function (remote) {
+  const list = Array.isArray(remote) ? remote.slice() : [];
+  const seen = {};
+  const seedIds = {
+    "post-umoja-water": true,
+    "post-kasarani-viewing": true,
+    "post-southb": true,
+    "post-available": true
+  };
+
+  list.forEach(function (post) {
+    seen[String(post.id || post._id || "")] = true;
+    seen[String(post.title || "") + "\n" + String(post.body || "")] = true;
+  });
+
+  function add(post) {
+    if (!post) return;
+
+    const id = String(post.id || post._id || "");
+    const titleKey = String(post.title || "") + "\n" + String(post.body || "");
+
+    if (seedIds[id] || seen[id] || seen[titleKey]) return;
+
+    seen[id] = true;
+    seen[titleKey] = true;
+    list.unshift(post);
+  }
+
+  if (typeof Nyumba.posts === "function") {
+    Nyumba.posts().forEach(add);
+  }
+
+  Nyumba.rememberedPosts().forEach(add);
+
+  return list;
 };
 
 Nyumba.readBookings = function () {
