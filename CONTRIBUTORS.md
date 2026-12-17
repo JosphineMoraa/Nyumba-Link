@@ -120,16 +120,42 @@
 - [#7](https://github.com/JosphineMoraa/Nyumba-Link/pull/7) - Task 2: Display property images, description, rent and location
 
 ## Antony Shisia ([@antonyshisia](https://github.com/antonyshisia))
- 
-| PR | Contribution | link | 
-|----|--------------|-------| 
-| #1 | Added a page for each listed home | (https://github.com/JosphineMoraa/Nyumba-Link/pull/1)
-| #2 | Remove the task ownership comments | (https://github.com/JosphineMoraa/Nyumba-Link/pull/2)
-| #7 | Task 2: Display property images, description, rent and location | (https://github.com/JosphineMoraa/Nyumba-Link/pull/7)
-| #8 | Task 3: Include bedrooms, bathrooms and available amenities | (https://github.com/JosphineMoraa/Nyumba-Link/pull/8)
-| #10 | Show the landlord or agent phone only when it is authorised | (https://github.com/JosphineMoraa/Nyumba-Link/pull/10)
-| #13 | Separate property reviews from community feedback | (https://github.com/JosphineMoraa/Nyumba-Link/pull/13)
-| #14 | Separate property reviews from community feedback | (https://github.com/JosphineMoraa/Nyumba-Link/pull/14)
-| #15 | Feature/task 3 rooms amenities | (https://github.com/JosphineMoraa/Nyumba-Link/pull/15)
-| #16 | Feature/remove task comments | (https://github.com/JosphineMoraa/Nyumba-Link/pull/16)
+
+- **PRs opened:**
+  - [#1](https://github.com/JosphineMoraa/Nyumba-Link/pull/1) - Add a page for each listed home
+  - [#2](https://github.com/JosphineMoraa/Nyumba-Link/pull/2) - Remove the task ownership comments
+  - [#7](https://github.com/JosphineMoraa/Nyumba-Link/pull/7) - Task 2: Display property images, description, rent and location
+  - [#8](https://github.com/JosphineMoraa/Nyumba-Link/pull/8) - Task 3: Include bedrooms, bathrooms and available amenities
+  - [#10](https://github.com/JosphineMoraa/Nyumba-Link/pull/10) - Show the landlord or agent phone only when it is authorised
+  - [#13](https://github.com/JosphineMoraa/Nyumba-Link/pull/13) - Separate property reviews from community feedback
+  - [#14](https://github.com/JosphineMoraa/Nyumba-Link/pull/14) - Separate property reviews from community feedback
+  - [#15](https://github.com/JosphineMoraa/Nyumba-Link/pull/15) - Feature/task 3 rooms amenities
+  - [#16](https://github.com/JosphineMoraa/Nyumba-Link/pull/16) - Feature/remove task comments
+  - [#26](https://github.com/JosphineMoraa/Nyumba-Link/pull/26) - Update CONTRIBUTORS.md with Antony Shisia's contributions
+  - [#28](https://github.com/JosphineMoraa/Nyumba-Link/pull/28) - Revise task allocation for blog and account sections
+  - [#29](https://github.com/JosphineMoraa/Nyumba-Link/pull/29) - Let visitors browse vacant units and book after sign-in
+  - [#30](https://github.com/JosphineMoraa/Nyumba-Link/pull/30) - Keep published posts visible and give each unit three photos
+
+- **PRs merged:**
+  - [#1](https://github.com/JosphineMoraa/Nyumba-Link/pull/1) - Add a page for each listed home
+  - [#2](https://github.com/JosphineMoraa/Nyumba-Link/pull/2) - Remove the task ownership comments
+  - [#7](https://github.com/JosphineMoraa/Nyumba-Link/pull/7) - Task 2: Display property images, description, rent and location
+  - [#8](https://github.com/JosphineMoraa/Nyumba-Link/pull/8) - Task 3: Include bedrooms, bathrooms and available amenities
+  - [#10](https://github.com/JosphineMoraa/Nyumba-Link/pull/10) - Show the landlord or agent phone only when it is authorised
+  - [#13](https://github.com/JosphineMoraa/Nyumba-Link/pull/13) - Separate property reviews from community feedback
+  - [#14](https://github.com/JosphineMoraa/Nyumba-Link/pull/14) - Separate property reviews from community feedback
+  - [#15](https://github.com/JosphineMoraa/Nyumba-Link/pull/15) - Feature/task 3 rooms amenities
+  - [#16](https://github.com/JosphineMoraa/Nyumba-Link/pull/16) - Feature/remove task comments
+  - [#26](https://github.com/JosphineMoraa/Nyumba-Link/pull/26) - Update CONTRIBUTORS.md with Antony Shisia's contributions
+  - [#28](https://github.com/JosphineMoraa/Nyumba-Link/pull/28) - Revise task allocation for blog and account sections
+  - [#29](https://github.com/JosphineMoraa/Nyumba-Link/pull/29) - Let visitors browse vacant units and book after sign-in
+
+- **PRs reviewed and approved:**
+  - [#4](https://github.com/JosphineMoraa/Nyumba-Link/pull/4) - Add project overview, directory structure, and tech stack breakdown
+  - [#9](https://github.com/JosphineMoraa/Nyumba-Link/pull/9) - Add: Express and MongoDB backend with JWT authentication, listings, reviews and posts
+  - [#11](https://github.com/JosphineMoraa/Nyumba-Link/pull/11) - Feature/stacy api.js
+  - [#12](https://github.com/JosphineMoraa/Nyumba-Link/pull/12) - Feature/blog comments replies
+  - [#23](https://github.com/JosphineMoraa/Nyumba-Link/pull/23) - fix: integrate shared UI with backend authentication and live listings
+  - [#25](https://github.com/JosphineMoraa/Nyumba-Link/pull/25) - Add CONTRIBUTORS.md for Carlos Adenge
+  - [#27](https://github.com/JosphineMoraa/Nyumba-Link/pull/27) - Revise CONTRIBUTORS.md with contributor PR details
  
