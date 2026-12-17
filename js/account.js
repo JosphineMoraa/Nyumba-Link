@@ -12,10 +12,23 @@
   const roleHelp = document.getElementById("role-help");
 
   const roleCopy = {
-    "House hunter": "House hunters browse vacant units, book a home and leave a review.",
-    "Landlord / agent": "Landlords and agents post vacant houses and update availability.",
-    "Community member": "Community members ask questions, share neighbourhood notes and reply on the blog."
+    "House hunter":
+      "House hunters browse vacant units, book a home and leave a review.",
+    "Landlord / agent":
+      "Landlords and agents post vacant houses and update availability.",
+    "Community member":
+      "Community members ask questions, share neighbourhood notes and reply on the blog."
   };
+
+  // Check that the API is available.
+  function apiReady() {
+    if (typeof NyumbaApi === "undefined") {
+      showError("The server connection is unavailable. Please refresh the page.");
+      return false;
+    }
+
+    return true;
+  }
 
   function shield(form) {
     if (!form) return;
@@ -62,147 +75,183 @@
 
   function getId(value) {
     if (!value) return "";
+
     return String(value._id || value.id || value);
   }
 
   function showError(error) {
-    Nyumba.showBanner(
-      message,
-      "bad",
-      error || "Something went wrong. Please try again."
-    );
+    if (typeof Nyumba !== "undefined") {
+      Nyumba.showBanner(
+        message,
+        "bad",
+        error || "Something went wrong. Please try again."
+      );
+    }
   }
 
   function setText(id, value) {
     const element = document.getElementById(id);
-    if (element) element.textContent = value || "";
+
+    if (element) {
+      element.textContent = value || "";
+    }
   }
 
   function renderListings(listings) {
     const container = document.getElementById("my-listings");
+
     if (!container) return;
 
     if (!listings.length) {
-      container.innerHTML = "<p>You have not posted a listing yet.</p>";
+      container.innerHTML =
+        "<p>You have not posted a listing yet.</p>";
       return;
     }
 
     container.innerHTML = listings.map(function (listing) {
       const id = getId(listing);
-      return '<article class="activity-card panel">' +
-        '<div><a href="property.html?id=' +
-        encodeURIComponent(id) + '">' +
+
+      return (
+        '<article class="activity-card panel">' +
+        "<div><a href=\"property.html?id=" +
+        encodeURIComponent(id) +
+        "\">" +
         Nyumba.esc(listing.title) +
         '</a><p class="card-meta">' +
-        Nyumba.esc(listing.status) + " · " +
+        Nyumba.esc(listing.status) +
+        " · " +
         Nyumba.money(listing.rent) +
-        '</p></div><a href="list-property.html?edit=' +
-        encodeURIComponent(id) + '">Edit</a></article>';
+        "</p></div>" +
+        '<a href="list-property.html?edit=' +
+        encodeURIComponent(id) +
+        '">Edit</a></article>'
+      );
     }).join("");
   }
 
   function renderReviews(reviews) {
     const container = document.getElementById("my-reviews");
+
     if (!container) return;
 
     if (!reviews.length) {
-      container.innerHTML = "<p>You have not written a review yet.</p>";
+      container.innerHTML =
+        "<p>You have not written a review yet.</p>";
       return;
     }
 
     container.innerHTML = reviews.map(function (review) {
       const listingId = getId(review.listingId);
+
       const listingTitle =
         review.listingTitle ||
         (review.listing && review.listing.title) ||
         "View reviewed home";
 
-      return '<article class="activity-card panel">' +
-        '<div><a href="property.html?id=' +
-        encodeURIComponent(listingId) + '">' +
+      return (
+        '<article class="activity-card panel">' +
+        "<div><a href=\"property.html?id=" +
+        encodeURIComponent(listingId) +
+        "\">" +
         Nyumba.esc(listingTitle) +
         '</a><p class="card-meta">' +
         (review.recommend ? "Recommends" : "Does not recommend") +
         " · " +
         Nyumba.esc(Nyumba.formatDate(review.createdAt)) +
         (review.reported ? " · Reported" : "") +
-        '</p></div></article>';
+        "</p></div></article>"
+      );
     }).join("");
   }
 
   async function render() {
-    const user = await NyumbaApi.currentUser();
+    if (!apiReady()) return;
 
-    if (!user) {
-      if (auth) auth.hidden = false;
-      if (profile) profile.hidden = true;
+    try {
+      const user = await NyumbaApi.currentUser();
 
-      if (title) title.textContent = "Sign in";
+      if (!user) {
+        if (auth) auth.hidden = false;
+        if (profile) profile.hidden = true;
 
-      if (lede) {
-        lede.textContent =
-          "You can browse vacant units without an account. Sign in to book a unit, leave a review, post a home, or write on the blog.";
+        if (title) title.textContent = "Sign in";
+
+        if (lede) {
+          lede.textContent =
+            "You can browse vacant units without an account. Sign in to book a unit, leave a review, post a home, or write on the blog.";
+        }
+
+        return;
       }
 
-      return;
+      if (auth) auth.hidden = true;
+      if (profile) profile.hidden = false;
+
+      if (title) title.textContent = user.name;
+
+      if (lede) {
+        lede.textContent = roleCopy[user.accountType] || "";
+      }
+
+      setText("profile-type", user.accountType);
+      setText("profile-name", user.name);
+      setText(
+        "profile-list-note",
+        roleCopy[user.accountType] || ""
+      );
+
+      const [listingResult, reviewResult] = await Promise.all([
+        NyumbaApi.myListings(),
+        NyumbaApi.myReviews()
+      ]);
+
+      if (!listingResult.ok) {
+        showError(listingResult.error);
+      }
+
+      if (!reviewResult.ok) {
+        showError(reviewResult.error);
+      }
+
+      const listings = listingResult.ok
+        ? getArray(listingResult, "listings")
+        : [];
+
+      const reviews = reviewResult.ok
+        ? getArray(reviewResult, "reviews")
+        : [];
+
+      renderListings(listings);
+      renderReviews(reviews);
+
+      let bookings = Nyumba.bookingsFor(getId(user));
+
+      const bookingResult = await NyumbaApi.myBookings();
+
+      if (
+        bookingResult &&
+        bookingResult.ok &&
+        Array.isArray(bookingResult.bookings)
+      ) {
+        bookings = bookingResult.bookings;
+      }
+
+      renderBookings(bookings);
+
+    } catch (error) {
+      console.error("Account loading error:", error);
+      showError("Unable to load your account. Please refresh and try again.");
     }
-
-    if (auth) auth.hidden = true;
-    if (profile) profile.hidden = false;
-
-    if (title) title.textContent = user.name;
-
-    if (lede) {
-      lede.textContent = roleCopy[user.accountType] || "";
-    }
-
-    setText("profile-type", user.accountType);
-    setText("profile-name", user.name);
-    setText(
-      "profile-list-note",
-      roleCopy[user.accountType] || ""
-    );
-
-    const [listingResult, reviewResult] = await Promise.all([
-      NyumbaApi.myListings(),
-      NyumbaApi.myReviews()
-    ]);
-
-    if (!listingResult.ok) {
-      showError(listingResult.error);
-    }
-
-    if (!reviewResult.ok) {
-      showError(reviewResult.error);
-    }
-
-    const listings = listingResult.ok
-      ? getArray(listingResult, "listings")
-      : [];
-
-    const reviews = reviewResult.ok
-      ? getArray(reviewResult, "reviews")
-      : [];
-
-    renderListings(listings);
-    renderReviews(reviews);
-
-    let bookings = Nyumba.bookingsFor(getId(user));
-    const bookingResult = await NyumbaApi.myBookings();
-
-    if (bookingResult && bookingResult.ok && Array.isArray(bookingResult.bookings) && bookingResult.bookings.length) {
-      bookings = bookingResult.bookings;
-    }
-
-    renderBookings(bookings);
   }
 
   function renderBookings(rows) {
     const container = document.getElementById("my-bookings");
+
     if (!container) return;
 
     if (!rows.length) {
-      container.innerHTML = "<p>You have not asked to book a unit yet.</p>";
+      container.innerHTML =
+        "<p>You have not asked to book a unit yet.</p>";
       return;
     }
 
@@ -210,20 +259,29 @@
       const listingId = getId(booking.listingId);
       const title = booking.listingTitle || "View unit";
 
-      return '<article class="activity-card panel"><div><a href="property.html?id=' +
-        encodeURIComponent(listingId) + '">' +
+      return (
+        '<article class="activity-card panel"><div><a href="property.html?id=' +
+        encodeURIComponent(listingId) +
+        '">' +
         Nyumba.esc(title) +
         '</a><p class="card-meta">Requested · move-in ' +
         Nyumba.esc(booking.moveIn || "") +
-        "</p></div></article>";
+        "</p></div></article>"
+      );
     }).join("");
   }
 
   function afterSignIn(user) {
-    const next = new URLSearchParams(window.location.search).get("next") || "";
+    const next =
+      new URLSearchParams(window.location.search).get("next") || "";
 
-    if (/^[a-z0-9-]+\.html(\?[a-zA-Z0-9._~%=&+-]*)?$/.test(next)) {
-      if (next.indexOf("list-property.html") === 0 && Nyumba.roleKey(user) !== "landlord") {
+    if (
+      /^[a-z0-9-]+\.html(\?[a-zA-Z0-9._~%=&+-]*)?$/.test(next)
+    ) {
+      if (
+        next.indexOf("list-property.html") === 0 &&
+        Nyumba.roleKey(user) !== "landlord"
+      ) {
         location.replace(Nyumba.destination(user));
         return;
       }
@@ -235,6 +293,7 @@
     location.replace(Nyumba.destination(user));
   }
 
+  // Registration.
   if (registerForm) {
     shield(registerForm);
 
@@ -242,16 +301,22 @@
       event.preventDefault();
 
       if (!registerForm.reportValidity()) return;
+      if (!apiReady()) return;
 
-      const password = Nyumba.field(registerForm, "password").value;
-      const confirm = Nyumba.field(registerForm, "confirm").value;
+      const password =
+        Nyumba.field(registerForm, "password").value;
+
+      const confirm =
+        Nyumba.field(registerForm, "confirm").value;
 
       if (password !== confirm) {
         showError("The two passwords do not match.");
         return;
       }
 
-      const submit = registerForm.querySelector("[type='submit']");
+      const submit =
+        registerForm.querySelector("[type='submit']");
+
       if (submit) submit.disabled = true;
 
       try {
@@ -263,22 +328,30 @@
           password: password
         });
 
-        if (!result.ok) {
-          showError(result.error);
+        if (!result || !result.ok) {
+          showError(result && result.error);
+          return;
+        }
+
+        if (!result.user) {
+          showError("Registration succeeded but no user information was returned. Please sign in.");
           return;
         }
 
         clearForm(registerForm);
-
         afterSignIn(result.user);
+
       } catch (error) {
+        console.error("Registration error:", error);
         showError("Registration failed. Please try again.");
+
       } finally {
         if (submit) submit.disabled = false;
       }
     });
   }
 
+  // Login.
   if (loginForm) {
     shield(loginForm);
 
@@ -286,8 +359,11 @@
       event.preventDefault();
 
       if (!loginForm.reportValidity()) return;
+      if (!apiReady()) return;
 
-      const submit = loginForm.querySelector("[type='submit']");
+      const submit =
+        loginForm.querySelector("[type='submit']");
+
       if (submit) submit.disabled = true;
 
       try {
@@ -296,22 +372,30 @@
           Nyumba.field(loginForm, "password").value
         );
 
-        if (!result.ok) {
-          showError(result.error);
+        if (!result || !result.ok) {
+          showError(result && result.error);
+          return;
+        }
+
+        if (!result.user) {
+          showError("Login succeeded but no user information was returned. Please try again.");
           return;
         }
 
         clearForm(loginForm);
-
         afterSignIn(result.user);
+
       } catch (error) {
+        console.error("Login error:", error);
         showError("Sign in failed. Please try again.");
+
       } finally {
         if (submit) submit.disabled = false;
       }
     });
   }
 
+  // Account type information.
   const accountType = document.getElementById("account-type");
 
   if (accountType && roleHelp) {
@@ -322,18 +406,31 @@
     });
   }
 
+  // Logout.
   const logoutButton = document.getElementById("logout");
 
   if (logoutButton) {
-    logoutButton.addEventListener("click", function () {
-      NyumbaApi.logout();
+    logoutButton.addEventListener("click", async function () {
+      if (!apiReady()) return;
 
-      clearForm(loginForm);
-      clearForm(registerForm);
+      try {
+        NyumbaApi.logout();
 
-      render();
+        clearForm(loginForm);
+        clearForm(registerForm);
 
-      Nyumba.showBanner(message, "ok", "You are signed out.");
+        await render();
+
+        Nyumba.showBanner(
+          message,
+          "ok",
+          "You are signed out."
+        );
+
+      } catch (error) {
+        console.error("Logout error:", error);
+        showError("Unable to sign out. Please try again.");
+      }
     });
   }
 
@@ -344,5 +441,7 @@
     resetButton.hidden = true;
   }
 
+  // Load account information.
   render();
+
 })();

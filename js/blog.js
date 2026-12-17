@@ -6,6 +6,17 @@
   const form = document.getElementById("post-form");
   const message = document.getElementById("post-message");
 
+  // Check API availability.
+  function apiReady() {
+    if (typeof NyumbaApi === "undefined") {
+      showError("The blog server is unavailable. Please refresh the page.");
+      return false;
+    }
+
+    return true;
+  }
+
+  // Extract arrays from API responses.
   function getArray(result, key) {
     if (Array.isArray(result)) return result;
 
@@ -20,12 +31,18 @@
     return [];
   }
 
+  // Get post, comment or reply ID.
   function getId(item) {
+    if (!item) return "";
+
     return String(item.id || item._id || "");
   }
 
+  // Get author's name.
   function personName(value) {
-    if (typeof value === "string" && value.trim()) return value;
+    if (typeof value === "string" && value.trim()) {
+      return value;
+    }
 
     if (value && typeof value.name === "string" && value.name.trim()) {
       return value.name;
@@ -34,6 +51,7 @@
     return "NyumbaLink";
   }
 
+  // Display errors.
   function showError(error) {
     if (message) {
       Nyumba.showBanner(
@@ -44,17 +62,32 @@
     }
   }
 
+  // Display success messages.
   function showSuccess(text) {
     if (message) {
       Nyumba.showBanner(message, "ok", text);
     }
   }
 
+  // Check whether the current user is authenticated.
+  async function getCurrentUser() {
+    if (!apiReady()) return null;
+
+    try {
+      return await NyumbaApi.currentUser();
+    } catch (error) {
+      console.error("Authentication error:", error);
+      return null;
+    }
+  }
+
+  // Render posts from the backend.
   function render(posts) {
     if (!feed) return;
 
     posts = posts.slice().sort(function (a, b) {
-      return new Date(b.createdAt) - new Date(a.createdAt);
+      return new Date(b.createdAt || 0) -
+        new Date(a.createdAt || 0);
     });
 
     if (!posts.length) {
@@ -63,182 +96,257 @@
         '<h2>No posts yet</h2>' +
         '<p>Be the first to share what a neighbourhood is like.</p>' +
         '</div>';
+
       return;
     }
 
     feed.innerHTML = posts.map(function (post) {
       const postId = getId(post);
 
+      // Render comments.
       const comments = (post.comments || []).map(function (comment) {
         const commentId = getId(comment);
 
+        // Render replies.
         const replies = (comment.replies || []).map(function (reply) {
-          return '<article class="comment">' +
+          return (
+            '<article class="comment">' +
             '<p class="comment-meta">' +
-            Nyumba.esc(personName(reply.author)) + " · " +
+            Nyumba.esc(personName(reply.author)) +
+            " · " +
             Nyumba.esc(Nyumba.formatDate(reply.createdAt)) +
-            '</p><p>' + Nyumba.escText(reply.body) +
-            '</p></article>';
+            '</p><p>' +
+            Nyumba.escText(reply.body) +
+            '</p></article>'
+          );
         }).join("");
 
-        return '<article class="comment">' +
+        return (
+          '<article class="comment">' +
           '<p class="comment-meta">' +
-          Nyumba.esc(personName(comment.author)) + " · " +
+          Nyumba.esc(personName(comment.author)) +
+          " · " +
           Nyumba.esc(Nyumba.formatDate(comment.createdAt)) +
-          '</p><p>' + Nyumba.escText(comment.body) +
+          '</p><p>' +
+          Nyumba.escText(comment.body) +
           '</p>' +
+
           '<button class="btn ghost" type="button" data-reply-toggle="' +
-          Nyumba.esc(commentId) + '">Reply</button>' +
+          Nyumba.esc(commentId) +
+          '">Reply</button>' +
+
           '<form class="inline-form" data-reply="' +
           Nyumba.esc(commentId) +
-          '" data-post="' + Nyumba.esc(postId) +
+          '" data-post="' +
+          Nyumba.esc(postId) +
           '" hidden>' +
+
           '<label class="field">Reply' +
           '<textarea name="body" required minlength="2" maxlength="600"></textarea>' +
           '</label>' +
+
           '<button class="btn small" type="submit">Post reply</button>' +
           '</form>' +
-          '<div class="reply-list">' + replies + '</div>' +
-          '</article>';
+
+          '<div class="reply-list">' +
+          replies +
+          '</div>' +
+
+          '</article>'
+        );
       }).join("");
 
-      return '<article class="post-card" id="post-' +
-        Nyumba.esc(postId) + '">' +
-        '<p class="post-type">' + Nyumba.esc(post.type) + '</p>' +
-        '<h2>' + Nyumba.esc(post.title) + '</h2>' +
+      return (
+        '<article class="post-card" id="post-' +
+        Nyumba.esc(postId) +
+        '">' +
+
+        '<p class="post-type">' +
+        Nyumba.esc(post.type) +
+        '</p>' +
+
+        '<h2>' +
+        Nyumba.esc(post.title) +
+        '</h2>' +
+
         '<p class="post-meta">' +
-        Nyumba.esc(personName(post.author)) + " · " +
+        Nyumba.esc(personName(post.author)) +
+        " · " +
         Nyumba.esc(Nyumba.formatDate(post.createdAt)) +
         '</p>' +
-        '<p>' + Nyumba.escText(post.body) + '</p>' +
+
+        '<p>' +
+        Nyumba.escText(post.body) +
+        '</p>' +
+
         '<h3>Comments</h3>' +
+
         (comments || "<p>No comments yet.</p>") +
+
         '<form class="inline-form" data-comment="' +
-        Nyumba.esc(postId) + '">' +
+        Nyumba.esc(postId) +
+        '">' +
+
         '<label class="field">Add a comment' +
         '<textarea name="body" required minlength="2" maxlength="600"></textarea>' +
         '</label>' +
+
         '<button class="btn small" type="submit">Comment</button>' +
+
         '</form>' +
-        '</article>';
+
+        '</article>'
+      );
     }).join("");
 
+    // Scroll to a requested post.
     if (window.location.hash) {
       const target = document.querySelector(window.location.hash);
-      if (target) target.scrollIntoView();
+
+      if (target) {
+        target.scrollIntoView();
+      }
     }
   }
 
-  function localPosts() {
-    return typeof Nyumba.posts === "function" ? Nyumba.posts() : [];
-  }
-
-  function showLocalFeed(note) {
-    const posts = Nyumba.visiblePosts(localPosts());
-    render(posts);
-
-    if (posts.length) {
-      Nyumba.showBanner(message, "note", note);
-    } else {
-      showError("Could not connect to the community blog.");
-    }
-  }
-
+  // Retrieve posts from the backend.
   async function loadPosts() {
-    if (!feed) return;
+    if (!feed || !apiReady()) return;
 
     feed.innerHTML = "<p>Loading community posts...</p>";
 
     try {
-      const result = await NyumbaApi.posts({ limit: 50 });
+      const result = await NyumbaApi.posts({
+        limit: 50
+      });
 
-      if (!result || result.ok === false) {
-        showLocalFeed("Showing community posts saved in this browser. The blog server did not respond.");
-        return;
+      if (!result || !result.ok) {
+        throw new Error(
+          result && result.error
+            ? result.error
+            : "Unable to retrieve community posts."
+        );
       }
 
-      const remote = getArray(result, "posts");
-      render(Nyumba.visiblePosts(remote.length ? remote : localPosts()));
+      const posts = getArray(result, "posts");
+
+      render(posts);
+
     } catch (error) {
-      showLocalFeed("Showing community posts saved in this browser. The blog server did not respond.");
+      console.error("Loading posts failed:", error);
+
+      feed.innerHTML =
+        '<div class="empty-state">' +
+        '<h2>Unable to load posts</h2>' +
+        '<p>We could not connect to the community blog. Please try again.</p>' +
+        '<button class="btn" type="button" id="retry-posts">Try again</button>' +
+        '</div>';
     }
   }
 
+  // Retry loading posts.
+  if (feed) {
+    feed.addEventListener("click", function (event) {
+      if (event.target.closest("#retry-posts")) {
+        loadPosts();
+      }
+    });
+  }
+
+  // CREATE A POST.
   if (form) {
     form.addEventListener("submit", async function (event) {
       event.preventDefault();
 
       if (!form.reportValidity()) return;
-
-      const user = Nyumba.currentUser();
-
-      if (!user) {
-        showError("Sign in before creating a post.");
-        return;
-      }
+      if (!apiReady()) return;
 
       const submit = form.querySelector("[type='submit']");
+
       if (submit) submit.disabled = true;
 
-      const fields = {
-        type: Nyumba.field(form, "type").value,
-        title: Nyumba.field(form, "title").value.trim(),
-        body: Nyumba.field(form, "body").value.trim()
-      };
-
       try {
-        let published = null;
-        let onDevice = false;
+        // Verify backend authentication.
+        const user = await getCurrentUser();
 
-        if (NyumbaApi.isSignedIn()) {
-          const result = await NyumbaApi.addPost(fields);
-
-          if (result && result.ok) {
-            published = result.post || {
-              id: "echo-" + Date.now(),
-              userId: user.id || user._id || "",
-              author: user.name,
-              type: fields.type,
-              title: fields.title,
-              body: fields.body,
-              createdAt: new Date().toISOString(),
-              comments: []
-            };
-          } else if (result && (result.status === 400 || result.status === 409)) {
-            showError(result.error || "Could not publish your post.");
-            return;
-          }
+        if (!user) {
+          showError("Please sign in before creating a post.");
+          return;
         }
 
-        if (!published) {
-          const saved = Nyumba.addPost(fields, user);
+        const fields = {
+          type: Nyumba.field(form, "type").value,
+          title: Nyumba.field(form, "title").value.trim(),
+          body: Nyumba.field(form, "body").value.trim()
+        };
 
-          if (!saved.ok) {
-            showError(saved.error);
-            return;
-          }
-
-          published = saved.post;
-          onDevice = true;
+        if (!fields.type || !fields.title || !fields.body) {
+          showError("Please complete all the post fields.");
+          return;
         }
 
-        Nyumba.rememberPost(published);
+        if (fields.title.length < 3) {
+          showError("Your post title must contain at least 3 characters.");
+          return;
+        }
+
+        if (fields.body.length < 2) {
+          showError("Your post must contain at least 2 characters.");
+          return;
+        }
+
+        // Send post to MongoDB through the backend API.
+        const result = await NyumbaApi.addPost(fields);
+
+        if (!result || !result.ok) {
+          showError(
+            result && result.error
+              ? result.error
+              : "Your post could not be published. Please try again."
+          );
+
+          return;
+        }
+
+        // Confirm that the server returned a saved post.
+        const savedPost =
+          result.post ||
+          (result.data && result.data.post);
+
+        if (!savedPost) {
+          showError(
+            "The server responded, but did not return the saved post. Please refresh the blog before trying again."
+          );
+
+          return;
+        }
+
+        // Reset form only after successful server response.
         form.reset();
-        showSuccess(onDevice
-          ? "Your post is listed below. It is saved on this device."
-          : "Your post is on the blog.");
+
+        showSuccess("Your post has been published successfully!");
+
+        // Reload posts from the backend.
         await loadPosts();
+
       } catch (error) {
-        showError("Could not publish your post. Please try again.");
+        console.error("Publishing post failed:", error);
+
+        showError(
+          "Could not publish your post. Check your connection and try again."
+        );
+
       } finally {
         if (submit) submit.disabled = false;
       }
     });
   }
 
+  // SHOW AND HIDE REPLY FORMS.
   if (feed) {
     feed.addEventListener("click", function (event) {
       const button = event.target.closest("[data-reply-toggle]");
+
       if (!button) return;
 
       const commentId = button.getAttribute("data-reply-toggle");
@@ -257,7 +365,10 @@
         replyForm.querySelector("textarea").focus();
       }
     });
+  }
 
+  // ADD COMMENTS AND REPLIES.
+  if (feed) {
     feed.addEventListener("submit", async function (event) {
       const commentForm = event.target.closest("[data-comment]");
       const replyForm = event.target.closest("[data-reply]");
@@ -270,68 +381,81 @@
 
       if (!active.reportValidity()) return;
 
-      const user = Nyumba.currentUser();
-
-      if (!user) {
-        showError("Sign in before commenting or replying.");
-        return;
-      }
+      if (!apiReady()) return;
 
       const submit = active.querySelector("[type='submit']");
+
       if (submit) submit.disabled = true;
 
-      const body = active.querySelector("textarea").value.trim();
-
       try {
-        const postId = commentForm
-          ? commentForm.getAttribute("data-comment")
-          : replyForm.getAttribute("data-post");
-        let sent = false;
+        // Verify backend authentication.
+        const user = await getCurrentUser();
 
-        if (NyumbaApi.isSignedIn()) {
-          const result = commentForm
-            ? await NyumbaApi.addComment(postId, body)
-            : await NyumbaApi.addReply(postId, replyForm.getAttribute("data-reply"), body);
-
-          if (result && result.ok) {
-            sent = true;
-            showSuccess(commentForm ? "Comment added." : "Reply added.");
-            await loadPosts();
-          } else if (result && result.status && result.status !== 404) {
-            showError(result.error || "Your response could not be submitted. Try again.");
-            return;
-          }
-        }
-
-        if (sent) return;
-
-        const saved = commentForm
-          ? Nyumba.addComment(postId, body, user)
-          : Nyumba.addReply(
-            postId,
-            replyForm.getAttribute("data-reply"),
-            body,
-            user
-          );
-
-        if (!saved.ok) {
-          showError(saved.error);
+        if (!user) {
+          showError("Please sign in before commenting or replying.");
           return;
         }
 
-        if (typeof Nyumba.postById === "function") {
-          Nyumba.rememberPost(Nyumba.postById(postId));
+        const body = active.querySelector("textarea").value.trim();
+
+        if (body.length < 2) {
+          showError("Your comment must contain at least 2 characters.");
+          return;
         }
 
-        showSuccess(commentForm ? "Comment added on this device." : "Reply added on this device.");
-        showLocalFeed("Showing community posts saved in this browser.");
+        const postId = commentForm
+          ? commentForm.getAttribute("data-comment")
+          : replyForm.getAttribute("data-post");
+
+        let result;
+
+        if (commentForm) {
+          // Save comment through the backend.
+          result = await NyumbaApi.addComment(postId, body);
+        } else {
+          // Save reply through the backend.
+          const commentId = replyForm.getAttribute("data-reply");
+
+          result = await NyumbaApi.addReply(
+            postId,
+            commentId,
+            body
+          );
+        }
+
+        if (!result || !result.ok) {
+          showError(
+            result && result.error
+              ? result.error
+              : "Your response could not be submitted. Please try again."
+          );
+
+          return;
+        }
+
+        showSuccess(
+          commentForm
+            ? "Comment added successfully."
+            : "Reply added successfully."
+        );
+
+        // Reload the updated comments from the server.
+        await loadPosts();
+
       } catch (error) {
-        showError("Your response could not be submitted. Try again.");
+        console.error("Comment or reply failed:", error);
+
+        showError(
+          "Your response could not be submitted. Please try again."
+        );
+
       } finally {
         if (submit) submit.disabled = false;
       }
     });
   }
 
+  // INITIALISE BLOG.
   loadPosts();
+
 })();
