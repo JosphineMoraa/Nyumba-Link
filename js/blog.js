@@ -24,6 +24,16 @@
     return String(item.id || item._id || "");
   }
 
+  function personName(value) {
+    if (typeof value === "string" && value.trim()) return value;
+
+    if (value && typeof value.name === "string" && value.name.trim()) {
+      return value.name;
+    }
+
+    return "NyumbaLink";
+  }
+
   function showError(error) {
     if (message) {
       Nyumba.showBanner(
@@ -65,7 +75,7 @@
         const replies = (comment.replies || []).map(function (reply) {
           return '<article class="comment">' +
             '<p class="comment-meta">' +
-            Nyumba.esc(reply.author) + " · " +
+            Nyumba.esc(personName(reply.author)) + " · " +
             Nyumba.esc(Nyumba.formatDate(reply.createdAt)) +
             '</p><p>' + Nyumba.escText(reply.body) +
             '</p></article>';
@@ -73,7 +83,7 @@
 
         return '<article class="comment">' +
           '<p class="comment-meta">' +
-          Nyumba.esc(comment.author) + " · " +
+          Nyumba.esc(personName(comment.author)) + " · " +
           Nyumba.esc(Nyumba.formatDate(comment.createdAt)) +
           '</p><p>' + Nyumba.escText(comment.body) +
           '</p>' +
@@ -97,7 +107,7 @@
         '<p class="post-type">' + Nyumba.esc(post.type) + '</p>' +
         '<h2>' + Nyumba.esc(post.title) + '</h2>' +
         '<p class="post-meta">' +
-        Nyumba.esc(post.author) + " · " +
+        Nyumba.esc(personName(post.author)) + " · " +
         Nyumba.esc(Nyumba.formatDate(post.createdAt)) +
         '</p>' +
         '<p>' + Nyumba.escText(post.body) + '</p>' +
@@ -119,15 +129,12 @@
     }
   }
 
-  let source = "api";
-
   function localPosts() {
     return typeof Nyumba.posts === "function" ? Nyumba.posts() : [];
   }
 
   function showLocalFeed(note) {
-    source = "local";
-    const posts = localPosts();
+    const posts = Nyumba.visiblePosts(localPosts());
     render(posts);
 
     if (posts.length) {
@@ -150,8 +157,8 @@
         return;
       }
 
-      source = "api";
-      render(getArray(result, "posts"));
+      const remote = getArray(result, "posts");
+      render(Nyumba.visiblePosts(remote.length ? remote : localPosts()));
     } catch (error) {
       showLocalFeed("Showing community posts saved in this browser. The blog server did not respond.");
     }
@@ -180,32 +187,47 @@
       };
 
       try {
-        if (source === "api" && NyumbaApi.isSignedIn()) {
+        let published = null;
+        let onDevice = false;
+
+        if (NyumbaApi.isSignedIn()) {
           const result = await NyumbaApi.addPost(fields);
 
-          if (!result || result.ok === false) {
-            if (result && result.status && result.status !== 404) {
-              showError(result.error);
-              return;
-            }
-          } else {
-            form.reset();
-            showSuccess("Your post is on the blog.");
-            await loadPosts();
+          if (result && result.ok) {
+            published = result.post || {
+              id: "echo-" + Date.now(),
+              userId: user.id || user._id || "",
+              author: user.name,
+              type: fields.type,
+              title: fields.title,
+              body: fields.body,
+              createdAt: new Date().toISOString(),
+              comments: []
+            };
+          } else if (result && (result.status === 400 || result.status === 409)) {
+            showError(result.error || "Could not publish your post.");
             return;
           }
         }
 
-        const saved = Nyumba.addPost(fields, user);
+        if (!published) {
+          const saved = Nyumba.addPost(fields, user);
 
-        if (!saved.ok) {
-          showError(saved.error);
-          return;
+          if (!saved.ok) {
+            showError(saved.error);
+            return;
+          }
+
+          published = saved.post;
+          onDevice = true;
         }
 
+        Nyumba.rememberPost(published);
         form.reset();
-        showSuccess("Your post is saved on this device.");
-        showLocalFeed("Showing community posts saved in this browser.");
+        showSuccess(onDevice
+          ? "Your post is listed below. It is saved on this device."
+          : "Your post is on the blog.");
+        await loadPosts();
       } catch (error) {
         showError("Could not publish your post. Please try again.");
       } finally {
@@ -261,33 +283,32 @@
       const body = active.querySelector("textarea").value.trim();
 
       try {
-        if (source === "api" && NyumbaApi.isSignedIn()) {
-          let result;
+        const postId = commentForm
+          ? commentForm.getAttribute("data-comment")
+          : replyForm.getAttribute("data-post");
+        let sent = false;
 
-          if (commentForm) {
-            result = await NyumbaApi.addComment(commentForm.getAttribute("data-comment"), body);
-          } else {
-            result = await NyumbaApi.addReply(
-              replyForm.getAttribute("data-post"),
-              replyForm.getAttribute("data-reply"),
-              body
-            );
-          }
+        if (NyumbaApi.isSignedIn()) {
+          const result = commentForm
+            ? await NyumbaApi.addComment(postId, body)
+            : await NyumbaApi.addReply(postId, replyForm.getAttribute("data-reply"), body);
 
-          if (!result || result.ok === false) {
-            showError((result && result.error) || "Your response could not be submitted. Try again.");
+          if (result && result.ok) {
+            sent = true;
+            showSuccess(commentForm ? "Comment added." : "Reply added.");
+            await loadPosts();
+          } else if (result && result.status && result.status !== 404) {
+            showError(result.error || "Your response could not be submitted. Try again.");
             return;
           }
-
-          showSuccess(commentForm ? "Comment added." : "Reply added.");
-          await loadPosts();
-          return;
         }
 
+        if (sent) return;
+
         const saved = commentForm
-          ? Nyumba.addComment(commentForm.getAttribute("data-comment"), body, user)
+          ? Nyumba.addComment(postId, body, user)
           : Nyumba.addReply(
-            replyForm.getAttribute("data-post"),
+            postId,
             replyForm.getAttribute("data-reply"),
             body,
             user
@@ -296,6 +317,10 @@
         if (!saved.ok) {
           showError(saved.error);
           return;
+        }
+
+        if (typeof Nyumba.postById === "function") {
+          Nyumba.rememberPost(Nyumba.postById(postId));
         }
 
         showSuccess(commentForm ? "Comment added on this device." : "Reply added on this device.");

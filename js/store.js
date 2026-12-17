@@ -52,7 +52,7 @@ const Nyumba = (function () {
           bedrooms: 1,
           bathrooms: 1,
           amenities: ["Water tank", "Balcony", "Security"],
-          images: [photo("photo-1502672260266-1c1ef2d93688")],
+          images: [photo("photo-1600585154340-be6161a56a0c"), photo("photo-1522708323590-d24dbb6b0267"), photo("photo-1564013799919-ab600027ffc6")],
           status: "Available",
           showContact: true,
           contactPhone: "0712 000 111",
@@ -70,7 +70,7 @@ const Nyumba = (function () {
           bedrooms: 1,
           bathrooms: 1,
           amenities: ["Wi-Fi", "Security", "Balcony", "Furnished"],
-          images: [photo("photo-1493809842364-78817add7ffb"), photo("photo-1560185007-cde436f6a4d0")],
+          images: [photo("photo-1493809842364-78817add7ffb"), photo("photo-1560185007-cde436f6a4d0"), photo("photo-1545324418-cc1a3fa10c00")],
           status: "Available",
           showContact: true,
           contactPhone: "0712 000 111",
@@ -88,7 +88,7 @@ const Nyumba = (function () {
           bedrooms: 2,
           bathrooms: 1,
           amenities: ["Parking", "Water tank", "Security"],
-          images: [photo("photo-1560448204-e02f11c3d0e2")],
+          images: [photo("photo-1560448204-e02f11c3d0e2"), photo("photo-1536376072261-38c75010e6c9"), photo("photo-1600596542815-ffad4c1539a9")],
           status: "Available",
           showContact: true,
           contactPhone: "0733 222 333",
@@ -106,7 +106,7 @@ const Nyumba = (function () {
           bedrooms: 0,
           bathrooms: 1,
           amenities: ["Water tank", "Security"],
-          images: [photo("photo-1522708323590-d24dbb6b0267")],
+          images: [photo("photo-1502672260266-1c1ef2d93688"), photo("photo-1522708323590-d24dbb6b0267"), photo("photo-1460317442991-0ec209397118")],
           status: "Available",
           showContact: true,
           contactPhone: "0712 000 111",
@@ -124,7 +124,7 @@ const Nyumba = (function () {
           bedrooms: 0,
           bathrooms: 1,
           amenities: ["Water tank", "Parking"],
-          images: [photo("photo-1484154218962-a197022b5858")],
+          images: [photo("photo-1484154218962-a197022b5858"), photo("photo-1536376072261-38c75010e6c9"), photo("photo-1613490493576-7fde63acd811")],
           status: "Available",
           showContact: true,
           contactPhone: "0733 222 333",
@@ -142,7 +142,7 @@ const Nyumba = (function () {
           bedrooms: 3,
           bathrooms: 2,
           amenities: ["Parking", "Borehole", "Security", "Balcony"],
-          images: [photo("photo-1613490493576-7fde63acd811"), photo("photo-1600585154340-be6161a56a0c")],
+          images: [photo("photo-1600585154340-be6161a56a0c"), photo("photo-1560185007-cde436f6a4d0"), photo("photo-1600596542815-ffad4c1539a9")],
           status: "Available",
           showContact: true,
           contactPhone: "0712 000 111",
@@ -160,7 +160,7 @@ const Nyumba = (function () {
           bedrooms: 3,
           bathrooms: 2,
           amenities: ["Parking", "Borehole", "Security"],
-          images: [photo("photo-1600596542815-ffad4c1539a9")],
+          images: [photo("photo-1493809842364-78817add7ffb"), photo("photo-1522708323590-d24dbb6b0267"), photo("photo-1545324418-cc1a3fa10c00")],
           status: "Available",
           showContact: true,
           contactPhone: "0712 000 111",
@@ -178,7 +178,7 @@ const Nyumba = (function () {
           bedrooms: 0,
           bathrooms: 1,
           amenities: ["Wi-Fi", "Furnished", "Security"],
-          images: [photo("photo-1536376072261-38c75010e6c9")],
+          images: [photo("photo-1560448204-e02f11c3d0e2"), photo("photo-1536376072261-38c75010e6c9"), photo("photo-1564013799919-ab600027ffc6")],
           status: "Taken",
           showContact: true,
           contactPhone: "0733 222 333",
@@ -196,7 +196,7 @@ const Nyumba = (function () {
           bedrooms: 3,
           bathrooms: 2,
           amenities: ["Parking", "Water tank"],
-          images: [photo("photo-1564013799919-ab600027ffc6")],
+          images: [photo("photo-1502672260266-1c1ef2d93688"), photo("photo-1560185007-cde436f6a4d0"), photo("photo-1460317442991-0ec209397118")],
           status: "Available",
           showContact: false,
           contactPhone: "",
@@ -214,7 +214,7 @@ const Nyumba = (function () {
           bedrooms: 4,
           bathrooms: 2,
           amenities: ["Parking", "Water tank", "Security"],
-          images: [photo("photo-1460317442991-0ec209397118")],
+          images: [photo("photo-1484154218962-a197022b5858"), photo("photo-1522708323590-d24dbb6b0267"), photo("photo-1613490493576-7fde63acd811")],
           status: "Available",
           showContact: true,
           contactPhone: "0733 222 333",
@@ -389,10 +389,37 @@ const Nyumba = (function () {
     return next;
   }
 
+  function fillSeedPhotos(data) {
+    const samples = {};
+    seed().listings.forEach(function (item) {
+      samples[item.id] = item.images;
+    });
+    let changed = false;
+    (data.listings || []).forEach(function (item) {
+      const sample = samples[item.id];
+      if (!sample) return;
+      const images = Array.isArray(item.images) ? item.images.filter(Boolean) : [];
+      if (images.length >= 3) return;
+      item.images = sample.slice();
+      changed = true;
+    });
+    return changed;
+  }
+
   function readState() {
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) return normalize(JSON.parse(raw));
+      if (raw) {
+        const data = normalize(JSON.parse(raw));
+        if (fillSeedPhotos(data)) {
+          try {
+            localStorage.setItem(KEY, JSON.stringify(data));
+          } catch (error) {
+            /* The three photos still show on the page when storage is blocked. */
+          }
+        }
+        return data;
+      }
     } catch (error) {
       /* Reseed if saved data cannot be read. */
     }

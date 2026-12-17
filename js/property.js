@@ -371,10 +371,8 @@
     tourIndex = 0;
 
     const gallery = tourStops.length
-      ? (String(listing.status || "").toLowerCase() === "available"
-          ? "<p class=\"tour-kicker\">Walk through this vacant unit</p>"
-          : "") +
-        "<h2>" + (String(listing.status || "").toLowerCase() === "available" ? "Unit tour" : "Photos") + "</h2>" +
+      ? "<p class=\"tour-kicker\">Living area, sleeping area and outside</p>" +
+        "<h2>Photos</h2>" +
         "<div class=\"gallery unit-tour\"><img id=\"gallery-main\" src=\"" + Nyumba.esc(tourStops[0].src) + "\" alt=\"" + Nyumba.esc(tourStops[0].alt) + "\">" +
         "<p id=\"tour-caption\" class=\"tour-caption\">1 of " + tourStops.length + " · " + Nyumba.esc(tourStops[0].label) + "</p>" +
         (tourStops.length > 1
